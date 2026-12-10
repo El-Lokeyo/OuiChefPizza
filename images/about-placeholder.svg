@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="600" fill="#1a1a1a"/>
+  <text x="400" y="280" font-family="system-ui, sans-serif" font-size="40" font-weight="600" fill="#333" text-anchor="middle">About Photo</text>
+  <text x="400" y="330" font-family="system-ui, sans-serif" font-size="20" fill="#444" text-anchor="middle">Add a photo of the truck or team</text>
+  <text x="400" y="365" font-family="system-ui, sans-serif" font-size="16" fill="#555" text-anchor="middle">Recommended: 800×600px, WebP format</text>
+</svg>

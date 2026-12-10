@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Oui Chef Pizza Menu - 12-inch pizzas, build-your-own pasta, sandwiches, wings, sides, and desserts. Prices plus tax. At Bolero's Brewery, Carlstadt, NJ.">
+  <meta name="theme-color" content="#1a1a1a">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Menu | Oui Chef Pizza">
+  <meta property="og:description" content="12-inch pizzas, build-your-own pasta, Mexican-inspired sandwiches, wings, sides & desserts. Prices plus tax.">
+  <meta property="og:image" content="images/menu-placeholder.svg">
+  <meta property="og:url" content="https://ouichefpizza.com/menu.html">
+  <meta property="og:site_name" content="Oui Chef Pizza">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Menu | Oui Chef Pizza">
+  <meta name="twitter:description" content="12-inch pizzas, build-your-own pasta, Mexican-inspired sandwiches, wings, sides & desserts.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Preconnect for Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Permanent+Marker&family=Rubik+Dirt&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Permanent+Marker&family=Rubik+Dirt&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Permanent+Marker&family=Rubik+Dirt&display=swap"></noscript>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <title>Menu | Oui Chef Pizza</title>
+
+  <!-- LocalBusiness JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FoodTruck",
+    "name": "Oui Chef Pizza",
+    "description": "A pizza truck serving Italian pizza and pasta alongside Mexican-inspired items.",
+    "telephone": "+1-973-563-4696",
+    "email": "Ouichefpizza1@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "316 20th Street",
+      "addressLocality": "Carlstadt",
+      "addressRegion": "NJ",
+      "postalCode": "07072",
+      "addressCountry": "US"
+    },
+    "location": {
+      "@type": "Place",
+      "name": "Bolero's Brewery",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "316 20th Street",
+        "addressLocality": "Carlstadt",
+        "addressRegion": "NJ",
+        "postalCode": "07072",
+        "addressCountry": "US"
+      }
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "14:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "14:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "14:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "14:00", "closes": "22:00" }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/ouichef_pizza/",
+      "https://www.tiktok.com/@ouichef_pizza",
+      "https://www.facebook.com/OuiChefPizza",
+      "https://linktr.ee/ouichefpizza"
+    ],
+    "hasMenu": "https://ouichefpizza.com/menu.html",
+    "priceRange": "$$",
+    "servesCuisine": ["Italian", "Mexican", "Pizza", "Pasta"]
+  }
+  </script>
+</head>
+<body>
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="Oui Chef Pizza - Home">
+        <span class="logo-icon" aria-hidden="true">🍕</span>
+        <span class="logo-text">Oui Chef Pizza</span>
+      </a>
+
+      <nav class="nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link" aria-current="page">Menu</a>
+        <a href="catering.html" class="nav-link">Catering</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <button class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav-overlay" aria-hidden="true"></div>
+    <nav class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="menu.html" class="mobile-nav-link" aria-current="page">Menu</a>
+      <a href="catering.html" class="mobile-nav-link">Catering</a>
+      <a href="contact.html" class="mobile-nav-link">Contact</a>
+      <div class="mobile-nav-cta">
+        <a href="tel:9735634696" class="btn btn-primary">Call Us</a>
+        <a href="mailto:Ouichefpizza1@gmail.com?subject=Catering%20Inquiry" class="btn btn-secondary">Catering Inquiry</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Sticky Call Button (Mobile) -->
+  <div class="sticky-call" role="complementary" aria-label="Quick call">
+    <a href="tel:9735634696" class="sticky-call-btn" aria-label="Call Oui Chef Pizza at 973-563-4696">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+    </a>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content" role="main" class="menu-page">
+    <!-- Page Header -->
+    <header class="menu-header">
+      <div class="container">
+        <h1>Our Menu</h1>
+        <p class="tax-note">All prices plus tax</p>
+      </div>
+    </header>
+
+    <!-- Category Navigation (Sticky) -->
+    <nav class="category-nav" id="category-nav" role="navigation" aria-label="Menu categories">
+      <div class="category-list" role="tablist" aria-label="Menu categories">
+        <!-- Populated by menu-page.js -->
+      </div>
+    </nav>
+
+    <!-- Menu Content -->
+    <div class="container">
+      <div class="menu-content" id="menu-content" role="tabpanel">
+        <!-- Populated by menu-page.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="Oui Chef Pizza - Home">
+            <span class="logo-icon" aria-hidden="true">🍕</span>
+            <span class="logo-text">Oui Chef Pizza</span>
+          </a>
+          <p class="footer-tagline">Italian pizza &amp; Mexican-inspired flavors from our truck at Bolero's Brewery, Carlstadt, NJ.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="menu.html" class="footer-link">Menu</a>
+          <a href="catering.html" class="footer-link">Catering</a>
+          <a href="contact.html" class="footer-link">Contact</a>
+        </nav>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/ouichef_pizza/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@ouichef_pizza" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 8.5h2.5a1.5 1.5 0 0 1 0 3H15v1.5h2.5a1.5 1.5 0 0 1 0 3H15V21"/><path d="M3 12a1.5 1.5 0 0 1 0-3h2.5a1.5 1.5 0 0 1 0 3H3v4.5h2.5a1.5 1.5 0 0 1 0 3H3"/></svg>
+          </a>
+          <a href="https://www.facebook.com/OuiChefPizza" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Oui Chef Pizza. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/menu.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/menu-page.js"></script>
+</body>
+</html>

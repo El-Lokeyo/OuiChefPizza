@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="#1a1a1a"/>
+  <circle cx="200" cy="120" r="40" fill="#2a2a2a"/>
+  <path d="M170 110 L190 130 L230 90" stroke="#444" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="200" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#444" text-anchor="middle">Menu Item Photo</text>
+  <text x="200" y="225" font-family="system-ui, sans-serif" font-size="12" fill="#555" text-anchor="middle">400×300px recommended</text>
+</svg>

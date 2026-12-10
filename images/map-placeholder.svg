@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="450" fill="#1a1a1a"/>
+  <!-- Map pin -->
+  <circle cx="400" cy="200" r="30" fill="#CE2B37"/>
+  <circle cx="400" cy="200" r="12" fill="#1a1a1a"/>
+  <text x="400" y="280" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#444" text-anchor="middle">Map Location</text>
+  <text x="400" y="315" font-family="system-ui, sans-serif" font-size="16" fill="#555" text-anchor="middle">Bolero's Brewery, 316 20th Street, Carlstadt, NJ</text>
+  <text x="400" y="345" font-family="system-ui, sans-serif" font-size="14" fill="#666" text-anchor="middle">Replace with Google Maps embed or static map image</text>
+</svg>
