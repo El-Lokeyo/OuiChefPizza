@@ -39,8 +39,8 @@ const MENU_DATA = {
       },
       {
         name: "Chicken Vodka",
-        price: 16,
-        description: "Creamy vodka sauce, fresh mozzarella, grilled chicken, fresh basil, Parmesan"
+        price: 17,
+        description: "Creamy vodka sauce, fresh mozzarella, grilled chicken, fresh basil, Parmesan cheese"
       },
       {
         name: "Meat Lover",
@@ -97,7 +97,7 @@ const MENU_DATA = {
   sides: {
     title: "Sides & Specials",
     taxNote: "Prices plus tax",
-    note: "These come from the truck's chalkboard and may rotate. <!-- CONFIRM WITH OWNER: Which sides are permanent vs. rotating? -->",
+    note: "Ask us about our rotating sides and daily specials. Availability may vary.",
     items: [
       { name: "Chicken Tenders and Fries", price: 12.99 },
       { name: "Fries", price: 7 },
@@ -133,4 +133,9 @@ const MENU_DATA = {
 // Export for use in other scripts
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = MENU_DATA;
+}
+
+// Browser global for client-side rendering
+if (typeof window !== 'undefined') {
+  window.MENU_DATA = MENU_DATA;
 }

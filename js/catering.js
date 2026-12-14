@@ -9,21 +9,28 @@ const CATERING_DATA = {
     price: 1400,
     taxNote: "Price plus tax",
     details: [
-      "2 hours of service, serves up to 65 people (1 hour 30 minutes for pizzas and main meal, 30 minutes for dessert)",
+      "$1,400 plus tax",
+      "2 hours of service",
+      "Serves up to 65 people",
       "4 pizzas of your choice",
-      "1 pasta: penne, rigatoni, or fettuccine, with vodka, alfredo, marinara, pesto, or garlic oil sauce",
+      "1 pasta: penne, rigatoni, or fettuccine",
+      "Sauce choices: vodka, Alfredo, marinara, pesto, or garlic oil",
       "1 salad: mixed greens or Caesar",
       "Freshly baked garlic bread",
-      "Dessert: Nutella pizza or cannolis"
-    ],
-    note: "<!-- CONFIRM WITH OWNER: Dining package pasta includes fettuccine, but pasta trays list linguine. Which is correct? -->"
+      "Dessert: Nutella pizza or cannolis",
+      "1 hour and 30 minutes for pizzas and main meal",
+      "30 minutes for dessert"
+    ]
   },
   pizzaPackage: {
     name: "Pizza Package",
     price: 1400,
     taxNote: "Price plus tax",
     details: [
-      "Choose 7 pizzas for 2 hours of service, serves up to 65 people"
+      "$1,400 plus tax",
+      "Choose 7 pizzas of your choice",
+      "2 hours of service",
+      "Serves up to 65 people"
     ]
   },
   pizzaOptions: {
@@ -74,7 +81,7 @@ const CATERING_DATA = {
     title: "Caesar Salad",
     price: 65,
     taxNote: "Price plus tax",
-    description: "With garlic croutons and creamy Caesar dressing (tray size not stated) <!-- CONFIRM WITH OWNER: What tray size? -->"
+    description: "Caesar salad with garlic croutons and creamy Caesar dressing"
   },
   cta: {
     title: "Book now and make your event unforgettable!",
@@ -88,4 +95,9 @@ const CATERING_DATA = {
 // Export for use in other scripts
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = CATERING_DATA;
+}
+
+// Browser global for client-side rendering
+if (typeof window !== 'undefined') {
+  window.CATERING_DATA = CATERING_DATA;
 }

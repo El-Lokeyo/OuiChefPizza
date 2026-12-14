@@ -14,24 +14,24 @@
     // Render intro
     renderIntro(data.intro);
 
-    // Render packages
-    renderPackage('dining-package', data.diningPackage);
-    renderPackage('pizza-package', data.pizzaPackage);
+    // Render packages with heading IDs for accessibility
+    renderPackage('dining-package', data.diningPackage, 'dining-package-title');
+    renderPackage('pizza-package', data.pizzaPackage, 'pizza-package-title');
 
     // Render pizza options
-    renderPizzaOptions(data.pizzaOptions);
+    renderPizzaOptions(data.pizzaOptions, 'pizza-options-title');
 
     // Render desserts
-    renderDesserts(data.desserts);
+    renderDesserts(data.desserts, 'desserts-title');
 
     // Render pasta trays
-    renderPastaTrays(data.pastaTrays);
+    renderPastaTrays(data.pastaTrays, 'pasta-trays-title');
 
     // Render Caesar salad
-    renderCaesarSalad(data.caesarSalad);
+    renderCaesarSalad(data.caesarSalad, 'caesar-salad-title');
 
     // Render booking CTA
-    renderBookingCTA(data.cta);
+    renderBookingCTA(data.cta, 'booking-title');
   }
 
   function renderIntro(introText) {
@@ -44,14 +44,14 @@
     `;
   }
 
-  function renderPackage(containerId, pkg) {
+  function renderPackage(containerId, pkg, headingId) {
     const container = document.getElementById(containerId);
     if (!container || !pkg) return;
 
     let html = `
       <article class="catering-package">
         <header class="catering-package-header">
-          <h3 class="catering-package-title">${escapeHtml(pkg.name)}</h3>
+          <h3 id="${headingId}" class="catering-package-title">${escapeHtml(pkg.name)}</h3>
           <div>
             <span class="catering-package-price">$${formatPrice(pkg.price)}</span>
             <span class="catering-package-tax">${escapeHtml(pkg.taxNote)}</span>
@@ -74,13 +74,13 @@
     container.innerHTML = html;
   }
 
-  function renderPizzaOptions(data) {
+  function renderPizzaOptions(data, headingId) {
     const container = document.getElementById('catering-pizza-options');
     if (!container || !data) return;
 
     let html = `
       <header class="menu-section-title">
-        <h2>${escapeHtml(data.title)}</h2>
+        <h2 id="${headingId}">${escapeHtml(data.title)}</h2>
         <span class="menu-tax-note">Included in packages above</span>
       </header>
       <p style="color: var(--color-cream-muted); margin-bottom: var(--space-lg); text-align: center; max-width: 700px; margin-left: auto; margin-right: auto;">${escapeHtml(data.note)}</p>
@@ -100,13 +100,13 @@
     container.innerHTML = html;
   }
 
-  function renderDesserts(data) {
+  function renderDesserts(data, headingId) {
     const container = document.getElementById('catering-desserts');
     if (!container || !data) return;
 
     let html = `
       <header class="menu-section-title">
-        <h2>${escapeHtml(data.title)}</h2>
+        <h2 id="${headingId}">${escapeHtml(data.title)}</h2>
       </header>
       <div class="catering-desserts">
     `;
@@ -124,13 +124,13 @@
     container.innerHTML = html;
   }
 
-  function renderPastaTrays(data) {
+  function renderPastaTrays(data, headingId) {
     const container = document.getElementById('catering-pasta-trays');
     if (!container || !data) return;
 
     let html = `
       <header class="menu-section-title">
-        <h2>${escapeHtml(data.title)}</h2>
+        <h2 id="${headingId}">${escapeHtml(data.title)}</h2>
         <span class="menu-tax-note">${escapeHtml(data.taxNote)}</span>
       </header>
       <div class="pasta-tray-options">
@@ -169,7 +169,7 @@
     container.innerHTML = html;
   }
 
-  function renderCaesarSalad(data) {
+  function renderCaesarSalad(data, headingId) {
     const container = document.getElementById('catering-caesar-salad');
     if (!container || !data) return;
 
@@ -177,7 +177,7 @@
       <article class="catering-package" style="max-width: 500px; margin: 0 auto;">
         <header class="catering-package-header" style="justify-content: center; text-align: center;">
           <div>
-            <h3 class="catering-package-title">${escapeHtml(data.title)}</h3>
+            <h3 id="${headingId}" class="catering-package-title">${escapeHtml(data.title)}</h3>
             <span class="catering-package-tax">${escapeHtml(data.taxNote)}</span>
           </div>
           <div style="text-align: right;">
@@ -190,7 +190,7 @@
     container.innerHTML = html;
   }
 
-  function renderBookingCTA(data) {
+  function renderBookingCTA(data, headingId) {
     const container = document.getElementById('catering-booking');
     if (!container || !data) return;
 
@@ -199,7 +199,7 @@
 
     let html = `
       <section class="catering-booking">
-        <h2>${escapeHtml(data.title)}</h2>
+        <h2 id="${headingId}">${escapeHtml(data.title)}</h2>
         <p>Call or email us to discuss your event and lock in your date.</p>
         <div class="catering-booking-buttons">
           <a href="${phoneHref}" class="btn btn-primary" aria-label="Call ${data.phone} to book catering">
