@@ -39,7 +39,7 @@ const MENU_DATA = {
       },
       {
         name: "Chicken Vodka",
-        price: 17,
+        price: 16,
         description: "Creamy vodka sauce, fresh mozzarella, grilled chicken, fresh basil, Parmesan cheese"
       },
       {
