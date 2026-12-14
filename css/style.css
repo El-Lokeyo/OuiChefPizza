@@ -917,7 +917,7 @@ a:active { color: var(--color-red-light); }
   max-width: 100%;
   min-width: 0;
   overflow-x: hidden;
-  margin-bottom: var(--space-lg);
+  margin-bottom: 16px;
   scrollbar-width: none;
   scroll-behavior: auto;
   box-sizing: border-box;
@@ -949,22 +949,22 @@ a:active { color: var(--color-red-light); }
 .review-group {
   display: flex;
   flex-shrink: 0;
-  gap: var(--space-lg);
-  padding-right: var(--space-lg);
+  gap: 16px;
+  padding-right: 16px;
 }
 
 .review-card {
-  flex: 0 0 340px;
-  width: 340px;
+  flex: 0 0 300px;
+  width: 300px;
   min-width: 0;
-  min-height: 230px;
-  padding: var(--space-lg);
+  min-height: 220px;
+  padding: 18px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   background: var(--color-chalkboard-light);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-xl);
+  border-radius: 14px;
   overflow-wrap: anywhere;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
@@ -984,15 +984,15 @@ a:active { color: var(--color-red-light); }
 
 .review-avatar {
   flex-shrink: 0;
-  width: 48px;
-  height: 48px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--color-green) 0%, var(--color-green-dark) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-white);
   box-shadow: var(--shadow-sm);
@@ -1044,18 +1044,18 @@ a:active { color: var(--color-red-light); }
 }
 
 .review-rating svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   color: #f5c542;
   flex-shrink: 0;
 }
 
 .review-text {
   flex-grow: 1;
-  font-size: 0.9375rem;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--color-cream);
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-sm);
 }
 
 .review-author {
@@ -1130,26 +1130,26 @@ a:active { color: var(--color-red-light); }
 
 @media (max-width: 1024px) {
   .review-card {
-    flex-basis: min(320px, 85vw);
-    width: min(320px, 85vw);
+    flex-basis: min(300px, 85vw);
+    width: min(300px, 85vw);
   }
 }
 
 @media (max-width: 768px) {
   .review-card {
-    flex-basis: min(300px, 80vw);
-    width: min(300px, 80vw);
+    flex-basis: min(260px, 80vw);
+    width: min(260px, 80vw);
     min-height: 200px;
-    padding: var(--space-md);
+    padding: 16px;
   }
 
   .review-group {
-    gap: var(--space-md);
-    padding-right: var(--space-md);
+    gap: 14px;
+    padding-right: 14px;
   }
 
   .review-row {
-    margin-bottom: var(--space-md);
+    margin-bottom: 14px;
   }
 
   .reviews-section {
@@ -1164,8 +1164,22 @@ a:active { color: var(--color-red-light); }
 
 @media (max-width: 480px) {
   .review-card {
-    flex-basis: min(280px, 90vw);
-    width: min(280px, 90vw);
+    flex-basis: min(260px, 90vw);
+    width: min(260px, 90vw);
+    min-height: 200px;
+    padding: 16px;
+  }
+
+  .review-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 0.75rem;
+  }
+
+  .review-author-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 0.7rem;
   }
 
   .review-avatar {

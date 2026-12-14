@@ -173,7 +173,6 @@
     return `
       <article class="review-card" role="listitem">
         <div class="review-card-header">
-          <div class="review-avatar" aria-hidden="true">${escapeHtml(initials)}</div>
           <div class="review-meta">
             <span class="review-platform ${platformClass}">${escapeHtml(review.platform)}${isSummary ? ' (review summary)' : ''}</span>
             ${review.rating ? createRatingStars(rating) : ''}
