@@ -1128,28 +1128,6 @@ a:active { color: var(--color-red-light); }
   display: inline-block;
 }
 
-/* Edge fade effect */
-.review-row::before,
-.review-row::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 120px;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.review-row::before {
-  left: 0;
-  background: linear-gradient(90deg, var(--color-chalkboard), transparent);
-}
-
-.review-row::after {
-  right: 0;
-  background: linear-gradient(270deg, var(--color-chalkboard), transparent);
-}
-
 @media (max-width: 1024px) {
   .review-card {
     flex-basis: min(320px, 85vw);
