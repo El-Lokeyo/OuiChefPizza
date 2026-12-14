@@ -224,6 +224,61 @@
       </div>
     </section>
 
+    <!-- Customer Reviews Carousel -->
+    <section class="reviews-section" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="reviews-title" class="section-title">What Our Customers Say</h2>
+          <p class="section-subtitle">Real experiences. Fresh flavors. Unforgettable moments.</p>
+          <div class="reviews-rating">
+            <span class="rating-stars" aria-label="4.9 out of 5 stars">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.25-1.43z"/></svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.25-1.43z"/></svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.25-1.43z"/></svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.25-1.43z"/></svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.25-1.43z"/></svg>
+            </span>
+            <span class="rating-text">4.9 ★ on Google</span>
+          </div>
+        </header>
+
+        <div class="reviews-carousel" role="region" aria-label="Customer reviews">
+          <!-- Row 1: Left to Right -->
+          <div class="review-row" data-direction="-1" tabindex="-1" aria-roledescription="carousel">
+            <div class="review-track">
+              <div class="review-group" role="list" aria-label="Reviews row 1"></div>
+            </div>
+          </div>
+
+          <!-- Row 2: Right to Left -->
+          <div class="review-row" data-direction="1" tabindex="-1" aria-roledescription="carousel">
+            <div class="review-track">
+              <div class="review-group" role="list" aria-label="Reviews row 2"></div>
+            </div>
+          </div>
+
+          <!-- Row 3: Left to Right -->
+          <div class="review-row" data-direction="-1" tabindex="-1" aria-roledescription="carousel">
+            <div class="review-track">
+              <div class="review-group" role="list" aria-label="Reviews row 3"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-controls">
+          <button id="reviews-toggle" class="btn btn-outline" type="button" aria-pressed="false">
+            <svg class="toggle-icon toggle-icon-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <svg class="toggle-icon toggle-icon-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" style="display:none;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span class="toggle-label">Pause Auto-Scroll</span>
+          </button>
+          <a href="https://www.google.com/maps/search/?api=1&query=Oui+Chef+Pizza+Truck&query_place_id=ChIJYzfBU4v5wokRnhfbzMVpG58" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Read All Google Reviews
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Hours & Location -->
     <section class="section hours-location" aria-labelledby="hours-title">
       <div class="container">
@@ -340,6 +395,7 @@
   <!-- Scripts -->
   <script src="js/menu.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/reviews.js"></script>
   <script>
     // Render popular items on home page (first 3 pizzas + 1 pasta + 1 dessert)
     document.addEventListener('DOMContentLoaded', function() {
