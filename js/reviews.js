@@ -126,6 +126,12 @@
   const SPEED = 30; // pixels per second
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Debug flag - set to true to log carousel events
+  const DEBUG = false;
+  function log(...args) {
+    if (DEBUG) console.log('[Reviews]', ...args);
+  }
+
   // ============================================
   // Utility Functions
   // ============================================
@@ -251,6 +257,7 @@
     let isPlaying = !REDUCED_MOTION;
     let previousTime = null;
     let animationId = null;
+    let isVisible = true; // Default to true if no IntersectionObserver support
 
     // ============================================
     // Normalize position within loop width
@@ -288,7 +295,7 @@
       const delta = Math.min((time - previousTime) / 1000, 0.05); // Cap at 50ms
       previousTime = time;
 
-      if (isPlaying) {
+      if (isPlaying && isVisible) {
         rowStates.forEach(state => {
           state.position = normalize(
             state.position + state.direction * SPEED * delta,
@@ -298,7 +305,10 @@
         });
       }
 
-      animationId = requestAnimationFrame(animate);
+      // Only continue animation loop if playing and visible (or if we might become visible)
+      if (isPlaying || isVisible) {
+        animationId = requestAnimationFrame(animate);
+      }
     }
 
     // ============================================
@@ -391,24 +401,31 @@
       rowStates.forEach(state => handleDragEnd(state));
     });
 
-    // Touch events
-    rowStates.forEach(state => {
+    // Touch events - only attach drag handlers when paused
+    // When playing, let touches pass through naturally (passive)
+    function attachTouchHandlers(state) {
       state.row.addEventListener('touchstart', (e) => {
-        if (isPlaying) return;
+        if (isPlaying) return; // Don't intercept touches when auto-scrolling
         const touch = e.touches[0];
         handleDragStart(state, touch.clientX);
       }, { passive: true });
 
       state.row.addEventListener('touchmove', (e) => {
-        if (state.isDragging) {
+        if (state.isDragging && !isPlaying) {
           const touch = e.touches[0];
           handleDragMove(state, touch.clientX);
         }
       }, { passive: true });
 
-      state.row.addEventListener('touchend', () => handleDragEnd(state));
-      state.row.addEventListener('touchcancel', () => handleDragEnd(state));
-    });
+      state.row.addEventListener('touchend', () => {
+        if (!isPlaying) handleDragEnd(state);
+      });
+      state.row.addEventListener('touchcancel', () => {
+        if (!isPlaying) handleDragEnd(state);
+      });
+    }
+
+    rowStates.forEach(attachTouchHandlers);
 
     // Keyboard navigation for paused rows
     document.addEventListener('keydown', (e) => {
@@ -441,7 +458,7 @@
     });
 
     // ============================================
-    // Visibility change handling
+    // Visibility change handling (tab switch)
     // ============================================
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
@@ -452,8 +469,8 @@
           });
         }
         previousTime = null;
-      } else if (isPlaying) {
-        // Tab visible again - resume
+      } else if (isPlaying && isVisible) {
+        // Tab visible again AND carousel in viewport - resume
         previousTime = null;
         animate(performance.now());
       }
@@ -475,6 +492,47 @@
       });
       toggleButton.style.display = 'none';
     }
+
+    // ============================================
+    // IntersectionObserver - only animate when visible
+    // ============================================
+    const carousel = document.querySelector('.reviews-carousel');
+    if ('IntersectionObserver' in window && carousel) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          isVisible = entry.isIntersecting;
+          log('Visibility changed:', isVisible);
+          if (isVisible && isPlaying && !REDUCED_MOTION) {
+            previousTime = null; // Reset time to avoid jump
+            animate(performance.now());
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '100px', // Start animating slightly before visible
+        threshold: 0.1
+      });
+      observer.observe(carousel);
+    }
+
+    // Listen for reduced motion preference changes
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    motionQuery.addEventListener('change', (e) => {
+      log('Reduced motion changed:', e.matches);
+      if (e.matches) {
+        // User enabled reduced motion - pause
+        isPlaying = false;
+        updatePlaybackUI();
+      } else {
+        // User disabled reduced motion - resume if visible
+        isPlaying = true;
+        updatePlaybackUI();
+        if (isVisible) {
+          previousTime = null;
+          animate(performance.now());
+        }
+      }
+    });
   }
 
   // ============================================
