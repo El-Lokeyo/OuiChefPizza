@@ -79,24 +79,38 @@
       section.setAttribute('aria-hidden', !isActive);
     });
 
-    // Scroll to top of menu content on mobile
-    if (window.innerWidth < 768) {
-      const menuContent = document.querySelector('.menu-content');
-      if (menuContent) {
-        menuContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    // Smooth scroll to category section with offset for sticky header + category nav
+    const targetPanel = document.getElementById(`panel-${categoryId}`);
+    if (targetPanel) {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const header = document.querySelector('.header');
+      const categoryNav = document.querySelector('.category-nav');
+      const headerHeight = header?.offsetHeight || 0;
+      const navHeight = categoryNav?.offsetHeight || 0;
+      const offset = headerHeight + navHeight + 16; // 16px extra padding
+
+      const targetPosition = targetPanel.getBoundingClientRect().top + window.pageYOffset - offset;
+
+      window.scrollTo({
+        top: targetPosition,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+      });
+
+      // Focus for accessibility
+      targetPanel.setAttribute('tabindex', '-1');
+      targetPanel.focus({ preventScroll: true });
     }
   }
 
-  function renderMenuSection(category) {
+  function renderMenuSection(category, index) {
     const data = window.MENU_DATA?.[category.id];
     if (!data) return '';
 
-    let html = `<section id="panel-${category.id}" class="menu-section${category.id !== activeCategory ? ' hidden' : ''}" role="tabpanel" aria-labelledby="tab-${category.id}" aria-hidden="${category.id !== activeCategory}">`;
+    let html = `<section id="panel-${category.id}" class="menu-section reveal-ready${category.id !== activeCategory ? ' hidden' : ''}" role="tabpanel" aria-labelledby="tab-${category.id}" aria-hidden="${category.id !== activeCategory}">`;
 
     // Section title with tax note
     html += `
-      <header class="menu-section-title">
+      <header class="menu-section-title reveal-ready">
         <h2>${escapeHtml(data.title)}</h2>
         <span class="menu-tax-note">${escapeHtml(data.taxNote)}</span>
       </header>
@@ -131,9 +145,9 @@
     if (!items || !items.length) return '';
 
     let html = '<div class="menu-grid">';
-    items.forEach(item => {
+    items.forEach((item, index) => {
       html += `
-        <article class="menu-item">
+        <article class="menu-item reveal-ready" style="transition-delay: ${index * 60}ms;">
           <header class="menu-item-header">
             <h3 class="menu-item-name">${escapeHtml(item.name)}</h3>
             <span class="menu-item-price">$${formatPrice(item.price)}</span>
@@ -150,9 +164,9 @@
     if (!items || !items.length) return '';
 
     let html = '<div class="menu-grid">';
-    items.forEach(item => {
+    items.forEach((item, index) => {
       html += `
-        <article class="menu-item">
+        <article class="menu-item reveal-ready" style="transition-delay: ${index * 60}ms;">
           <header class="menu-item-header">
             <h3 class="menu-item-name">${escapeHtml(item.name)}</h3>
             <span class="menu-item-price">$${formatPrice(item.price)}</span>
@@ -217,8 +231,8 @@
     if (!container) return;
 
     let html = '';
-    CATEGORIES.forEach(cat => {
-      html += renderMenuSection(cat);
+    CATEGORIES.forEach((cat, index) => {
+      html += renderMenuSection(cat, index);
     });
     container.innerHTML = html;
   }

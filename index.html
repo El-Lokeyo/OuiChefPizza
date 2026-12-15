@@ -182,15 +182,15 @@
     </section>
 
     <!-- About Section -->
-    <section class="section about" aria-labelledby="about-title">
+    <section class="section about reveal-ready" aria-labelledby="about-title">
       <div class="container">
         <div class="about-grid">
-          <div class="about-image image-placeholder" aria-hidden="true">
+          <div class="about-image image-placeholder has-image reveal-ready" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
             <span>Add a photo of the truck or team here</span>
-            <img src="images/about-placeholder.svg" alt="" loading="lazy" width="800" height="600">
+            <img src="images/oui-chef-pizza-team.webp" alt="Oui Chef Pizza team members standing by the food truck at Bolero's Brewery" loading="lazy" width="800" height="600">
           </div>
-          <div class="about-text">
+          <div class="about-text reveal-ready">
             <h2 id="about-title">About Oui Chef Pizza</h2>
             <p>Oui Chef Pizza is a food truck serving Italian pizza and pasta alongside Mexican-inspired items, parked at <strong>Bolero's Brewery</strong> in Carlstadt, New Jersey.</p>
             <p>Our 12-inch pizzas feature San Marzano tomato sauce, fresh mozzarella, and quality toppings. Pastas are made to order with your choice of penne, fettuccine, or rigatoni and sauces like vodka, alfredo, marinara, or pesto. We also serve smash burgers, chorizo sandwiches, crispy wings, and desserts including Nutella pizza, cannolis, and Mexican street churros.</p>
@@ -214,14 +214,14 @@
     </section>
 
     <!-- Popular Items Preview -->
-    <section class="section popular" aria-labelledby="popular-title">
+    <section class="section popular reveal-ready" aria-labelledby="popular-title">
       <div class="container">
-        <header class="section-header">
+        <header class="section-header reveal-ready">
           <h2 id="popular-title" class="section-title">Popular Picks</h2>
           <p class="section-subtitle">Fan favorites from our regular menu. <a href="menu.html">See the full menu →</a></p>
         </header>
         <div class="popular-grid" id="popular-items">
-          <!-- Populated by menu.js data via inline script -->
+          <!-- Populated by menu.js data via inline script with food photographs -->
         </div>
       </div>
     </section>
@@ -399,7 +399,7 @@
   <script src="js/main.js"></script>
   <script src="js/reviews.js"></script>
   <script>
-    // Render popular items on home page (first 3 pizzas + 1 pasta + 1 dessert)
+    // Render popular items on home page with specific food photographs
     document.addEventListener('DOMContentLoaded', function() {
       if (!window.MENU_DATA) return;
 
@@ -407,27 +407,31 @@
       if (!container) return;
 
       const data = window.MENU_DATA;
-      const popular = [
-        ...data.pizzas.items.slice(0, 3),
-        { ...data.pasta, name: 'Build Your Own Pasta', price: data.pasta.price, description: data.pasta.description, isPasta: true },
-        data.desserts.items[0]
+
+      // Map specific menu items to their photographs
+      const popularItems = [
+        { name: 'Margherita', price: 15, description: 'San Marzano tomato sauce, fresh mozzarella, basil, sea salt, extra virgin olive oil', image: 'images/margherita.webp', alt: 'Margherita pizza with fresh mozzarella, basil, and San Marzano tomato sauce' },
+        { name: 'Mexican Smash Burger', price: 16, description: 'Smashed beef, melted American cheese, caramelized onions, jalapeños, crispy pickles, lettuce, tomato, signature chiltepin mayo, toasted brioche bun', image: 'images/burger.webp', alt: 'Mexican smash burger with jalapeños, pickles, and chiltepin mayo' },
+        { name: 'La Mexicana', price: 16, description: 'Fresh mozzarella, chorizo, refried beans, fresh jalapeños, white onion', image: 'images/fusion-pizza.webp', alt: 'La Mexicana pizza with chorizo, refried beans, and jalapeños' },
+        { name: 'Build Your Own Pasta', price: 11.99, description: 'Choose a pasta and a sauce. Extra toppings available.', image: 'images/pasta.webp', alt: 'Creamy pasta with vodka sauce and fresh basil' },
+        { name: 'Chorizo Sandwich', price: 16, description: 'Mexican chorizo, creamy refried beans, crispy melted cheese, fresh avocado, pickled onions, lettuce, spicy mayo, toasted ciabatta', image: 'images/sandwich.webp', alt: 'Chorizo sandwich with refried beans, avocado, and spicy mayo' },
+        { name: 'Nutella Pizza', price: 16, description: 'Nutella, strawberries, bananas, powdered sugar', image: 'images/nutella-pizza.webp', alt: 'Nutella pizza topped with strawberries, bananas, and powdered sugar' }
       ];
 
       let html = '';
-      popular.forEach(item => {
+      popularItems.forEach((item, index) => {
+        const loading = index < 3 ? 'eager' : 'lazy'; // First row eager, second row lazy
         html += `
-          <article class="popular-card">
-            <div class="popular-image image-placeholder" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-              <span>Add photo</span>
-              <img src="images/menu-placeholder.svg" alt="" loading="lazy" width="400" height="300">
+          <article class="popular-card food-card reveal-ready" style="transition-delay: ${index * 60}ms;">
+            <div class="popular-image food-card-image" aria-hidden="true">
+              <img src="${item.image}" alt="${item.alt}" loading="${loading}" width="400" height="300">
             </div>
             <div class="popular-content">
               <header class="popular-name">
                 <h3>${item.name}</h3>
                 <span class="popular-price">$${item.price.toFixed(2).replace(/\.00$/, '')}</span>
               </header>
-              <p class="popular-description">${item.description || ''}</p>
+              <p class="popular-description">${item.description}</p>
             </div>
           </article>
         `;

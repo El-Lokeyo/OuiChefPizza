@@ -214,6 +214,46 @@
   }
 
   // ============================================
+  // Scroll Reveal Animations
+  // ============================================
+  function initScrollReveal() {
+    // Check for reduced motion preference
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      // Make all reveal elements visible immediately
+      document.querySelectorAll('.reveal-ready').forEach(el => {
+        el.classList.add('is-visible');
+      });
+      return;
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      // Fallback: make all visible
+      document.querySelectorAll('.reveal-ready').forEach(el => {
+        el.classList.add('is-visible');
+      });
+      return;
+    }
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -50px 0px',
+      threshold: 0.1
+    });
+
+    // Observe all reveal-ready elements
+    document.querySelectorAll('.reveal-ready').forEach(el => {
+      revealObserver.observe(el);
+    });
+  }
+
+  // ============================================
   // Initialize All
   // ============================================
   function init() {
@@ -229,6 +269,7 @@
     initStickyCall();
     initImagePlaceholders();
     initLazyLoad();
+    initScrollReveal();
   }
 
   init();
