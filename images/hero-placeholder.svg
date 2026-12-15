@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
-  <rect width="1200" height="800" fill="#1a1a1a"/>
-  <text x="600" y="380" font-family="system-ui, sans-serif" font-size="48" font-weight="600" fill="#333" text-anchor="middle">Hero Photo</text>
-  <text x="600" y="440" font-family="system-ui, sans-serif" font-size="24" fill="#444" text-anchor="middle">Add a photo of the food truck</text>
-  <text x="600" y="480" font-family="system-ui, sans-serif" font-size="18" fill="#555" text-anchor="middle">Recommended: 1200×800px, WebP format</text>
-</svg>
