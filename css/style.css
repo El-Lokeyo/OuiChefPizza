@@ -88,6 +88,59 @@ body {
   overflow-x: clip; /* Secondary safeguard */
 }
 
+/* Prevent horizontal overflow on all containers and grids */
+.container,
+.section,
+.hero,
+.about-grid,
+.popular-grid,
+.hours-location-grid,
+.contact-grid,
+.menu-grid,
+.pasta-options,
+.catering-pizza-grid,
+.catering-desserts,
+.pasta-tray-options,
+.category-list,
+.footer-grid,
+.review-track,
+.review-group,
+.social-links,
+.hero-cta-group,
+.hero-info,
+.about-highlights,
+.catering-booking-buttons,
+.mobile-nav-cta,
+.contact-social,
+.reviews-controls {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Ensure grid children don't overflow */
+.grid,
+[class*="grid"] > *,
+[class*="flex"] > * {
+  min-width: 0;
+}
+
+/* Images and media must not exceed container */
+img,
+video,
+iframe,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Fix for category nav on mobile */
+.category-list {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
 /* Focus styles for accessibility */
 :focus-visible {
   outline: 3px solid var(--color-green-light);
@@ -632,21 +685,22 @@ a:active { color: var(--color-red-light); }
 }
 
 .about-image {
-  aspect-ratio: 4/3;
-  border-radius: var(--radius-xl);
-  background: var(--color-chalkboard);
-  background-image: url('../images/about-placeholder.svg');
-  background-size: cover;
-  background-position: center;
-  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: auto;
   overflow: hidden;
+  border-radius: 14px;
+  background: #202020;
 }
 
-.about-image::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(0, 146, 69, 0.1), rgba(206, 43, 55, 0.1));
+.about-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 14px;
 }
 
 .about-text h2 {
@@ -692,21 +746,35 @@ a:active { color: var(--color-red-light); }
 
 .popular-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--space-lg);
-  max-width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
 }
 
-/* 3-column desktop, 2-column tablet, 1-column mobile for 6 items */
-@media (min-width: 1024px) {
+.popular-grid > * {
+  min-width: 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+.popular-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 900px) {
   .popular-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (max-width: 600px) {
   .popular-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 }
 
@@ -1318,11 +1386,24 @@ a:active { color: var(--color-red-light); }
 
 .menu-header h1 {
   margin-bottom: var(--space-xs);
-  background: linear-gradient(90deg, var(--italian-green) 0%, var(--italian-white) 50%, var(--italian-red) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  background-size: 200% 100%;
+}
+
+.menu-title {
+  opacity: 1;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.italian-green {
+  color: #35b975;
+}
+
+.italian-white {
+  color: #ffffff;
+}
+
+.italian-red {
+  color: #ff5555;
 }
 
 .menu-header .tax-note {
@@ -1463,10 +1544,10 @@ a:active { color: var(--color-red-light); }
 
 .menu-section-title h2 {
   font-size: 1.75rem;
-  color: var(--italian-white);
+  color: var(--section-heading-color, var(--italian-white));
 }
 
-/* Alternate category heading colors: green, white, red */
+/* Alternate category heading colors: green, white, red (fallback for nth-of-type) */
 .menu-section:nth-of-type(3n+1) .menu-section-title h2 { color: var(--italian-green-bright); }
 .menu-section:nth-of-type(3n+2) .menu-section-title h2 { color: var(--italian-white); }
 .menu-section:nth-of-type(3n+3) .menu-section-title h2 { color: var(--italian-red-bright); }
@@ -2071,44 +2152,21 @@ a:active { color: var(--color-red-light); }
   margin-top: var(--space-lg);
 }
 
-/* Map Placeholder */
-.map-placeholder {
-  aspect-ratio: 16/9;
-  border-radius: var(--radius-lg);
-  background: var(--color-chalkboard);
-  background-image: url('../images/map-placeholder.svg');
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  position: relative;
+/* Location Map Embed */
+.location-map-embed {
+  width: 100%;
+  min-width: 0;
+  margin-top: 20px;
+  border-radius: 12px;
   overflow: hidden;
 }
 
-.map-placeholder::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(0, 146, 69, 0.1), rgba(206, 43, 55, 0.1));
-}
-
-.map-placeholder-content {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  padding: var(--space-xl);
-  color: var(--color-cream-muted);
-  overflow-wrap: anywhere;
-  max-width: 100%;
-}
-
-.map-placeholder-content svg {
-  width: 48px;
-  height: 48px;
-  margin-bottom: var(--space-md);
-  color: var(--color-green-light);
+.location-map-embed iframe {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 12px;
 }
 
 /* Footer */
@@ -2396,7 +2454,7 @@ img, video, iframe {
   }
 }
 
-/* Scroll Reveal Animations */
+/* Scroll Reveal Animations - Only for sections that need it, NOT for Popular Picks or Menu content */
 .reveal-ready {
   opacity: 0;
   transform: translateY(16px);
@@ -2408,6 +2466,19 @@ img, video, iframe {
 .reveal-ready.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Popular Picks and Menu content MUST remain visible - override scroll reveal */
+.popular-grid .reveal-ready,
+.popular-card.reveal-ready,
+.menu-section .reveal-ready,
+.menu-item.reveal-ready,
+.menu-section-title.reveal-ready,
+.pasta-builder .reveal-ready,
+.pasta-option-group.reveal-ready {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
 }
 
 /* Stagger delays for card grids */

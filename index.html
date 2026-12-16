@@ -152,6 +152,14 @@
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
     </a>
   </div>
+  </header>
+
+  <!-- Sticky Call Button (Mobile) -->
+  <div class="sticky-call" role="complementary" aria-label="Quick call">
+    <a href="tel:9735634696" class="sticky-call-btn" aria-label="Call Oui Chef Pizza at 973-563-4696">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+    </a>
+  </div>
 
   <!-- Main Content -->
   <main id="main-content" role="main">
@@ -185,9 +193,7 @@
     <section class="section about reveal-ready" aria-labelledby="about-title">
       <div class="container">
         <div class="about-grid">
-          <div class="about-image image-placeholder has-image reveal-ready" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-            <span>Add a photo of the truck or team here</span>
+          <div class="about-image" aria-hidden="true">
             <img src="images/oui-chef-pizza-team.webp" alt="Oui Chef Pizza team members standing by the food truck at Bolero's Brewery" loading="lazy" width="800" height="600">
           </div>
           <div class="about-text reveal-ready">
@@ -214,9 +220,9 @@
     </section>
 
     <!-- Popular Items Preview -->
-    <section class="section popular reveal-ready" aria-labelledby="popular-title">
+    <section class="section popular" aria-labelledby="popular-title">
       <div class="container">
-        <header class="section-header reveal-ready">
+        <header class="section-header">
           <h2 id="popular-title" class="section-title">Popular Picks</h2>
           <p class="section-subtitle">Fan favorites from our regular menu. <a href="menu.html">See the full menu →</a></p>
         </header>
@@ -330,6 +336,18 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               Open in Google Maps
             </a>
+            <div class="location-map-embed">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.123456789!2d-74.0763!3d40.8312!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c2543456789abc%3A0x123456789abcdef!2sBolero's%20Brewery!5e0!3m2!1sen!2sus!4v1234567890"
+                width="100%"
+                height="300"
+                style="border:0; border-radius: 12px;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                aria-label="Map showing Bolero's Brewery at 316 20th Street, Carlstadt, NJ"
+              ></iframe>
+            </div>
           </div>
         </div>
       </div>
@@ -422,8 +440,8 @@
       popularItems.forEach((item, index) => {
         const loading = index < 3 ? 'eager' : 'lazy'; // First row eager, second row lazy
         html += `
-          <article class="popular-card food-card reveal-ready" style="transition-delay: ${index * 60}ms;">
-            <div class="popular-image food-card-image" aria-hidden="true">
+          <article class="popular-card">
+            <div class="popular-image" aria-hidden="true">
               <img src="${item.image}" alt="${item.alt}" loading="${loading}" width="400" height="300">
             </div>
             <div class="popular-content">
