@@ -111,6 +111,17 @@
   </script>
 </head>
 <body>
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay" role="status" aria-label="Loading" aria-live="polite">
+    <div class="loading-content">
+      <div class="loading-logo">
+        <img src="images/oui-chef-pizza-logo.webp" alt="Oui Chef Pizza" width="80" height="80">
+      </div>
+      <p class="loading-text">Baking something delicious...</p>
+      <div class="loading-spinner" aria-hidden="true"></div>
+    </div>
+  </div>
+
   <!-- Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -458,6 +469,17 @@
       });
 
       container.innerHTML = html;
+    });
+
+    // Hide loading overlay when page is fully loaded
+    window.addEventListener('load', function() {
+      const overlay = document.getElementById('loading-overlay');
+      if (overlay) {
+        overlay.classList.add('loading-hidden');
+        setTimeout(function() {
+          overlay.style.display = 'none';
+        }, 500);
+      }
     });
   </script>
 </body>
