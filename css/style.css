@@ -103,8 +103,6 @@ body {
 .pasta-tray-options,
 .category-list,
 .footer-grid,
-.review-track,
-.review-group,
 .social-links,
 .hero-cta-group,
 .hero-info,
@@ -320,6 +318,23 @@ a:active { color: var(--color-red-light); }
   justify-content: center;
   font-size: 1.25rem;
   box-shadow: var(--shadow-md);
+}
+
+/* Brand Logo - Official Oui Chef Pizza Logo */
+.brand-logo {
+  display: block;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+@media (max-width: 600px) {
+  .brand-logo {
+    width: 46px;
+    height: 46px;
+  }
 }
 
 .logo-text {
@@ -2152,8 +2167,9 @@ a:active { color: var(--color-red-light); }
   margin-top: var(--space-lg);
 }
 
-/* Location Map Embed */
-.location-map-embed {
+/* Location Map */
+.location-map-link {
+  display: block;
   width: 100%;
   min-width: 0;
   margin-top: 20px;
@@ -2161,11 +2177,11 @@ a:active { color: var(--color-red-light); }
   overflow: hidden;
 }
 
-.location-map-embed iframe {
+.location-map-image {
   display: block;
   width: 100%;
-  height: 300px;
-  border: 0;
+  height: auto;
+  object-fit: contain;
   border-radius: 12px;
 }
 
