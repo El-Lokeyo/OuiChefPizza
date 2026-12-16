@@ -114,11 +114,19 @@
   <!-- Loading Overlay -->
   <div id="loading-overlay" class="loading-overlay" role="status" aria-label="Loading" aria-live="polite">
     <div class="loading-content">
-      <div class="loading-logo">
-        <img src="images/oui-chef-pizza-logo.webp" alt="Oui Chef Pizza" width="80" height="80">
+      <div class="loading-ring" aria-hidden="true">
+        <div class="loading-ring-segment loading-ring-green"></div>
+        <div class="loading-ring-segment loading-ring-white"></div>
+        <div class="loading-ring-segment loading-ring-red"></div>
       </div>
-      <p class="loading-text">Baking something delicious...</p>
-      <div class="loading-spinner" aria-hidden="true"></div>
+      <div class="loading-logo">
+        <img src="images/oui-chef-pizza-logo.webp" alt="Oui Chef Pizza" width="120" height="120" loading="eager">
+      </div>
+      <p class="loading-title">LOADING...</p>
+      <p class="loading-catchphrase">Italian roots. Mexican soul.</p>
+      <div class="loading-bar" aria-hidden="true">
+        <div class="loading-bar-fill"></div>
+      </div>
     </div>
   </div>
 
@@ -155,14 +163,6 @@
         <a href="mailto:Ouichefpizza1@gmail.com?subject=Catering%20Inquiry" class="btn btn-secondary">Catering Inquiry</a>
       </div>
     </nav>
-  </header>
-
-  <!-- Sticky Call Button (Mobile) -->
-  <div class="sticky-call" role="complementary" aria-label="Quick call">
-    <a href="tel:9735634696" class="sticky-call-btn" aria-label="Call Oui Chef Pizza at 973-563-4696">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-    </a>
-  </div>
   </header>
 
   <!-- Sticky Call Button (Mobile) -->
@@ -471,16 +471,75 @@
       container.innerHTML = html;
     });
 
-    // Hide loading overlay when page is fully loaded
-    window.addEventListener('load', function() {
+    // Premium Loading Overlay Logic
+    (function() {
+      'use strict';
+
       const overlay = document.getElementById('loading-overlay');
-      if (overlay) {
+      if (!overlay) return;
+
+      // Check if loading screen was already shown in this session
+      const hasLoaded = sessionStorage.getItem('oui-chef-loaded');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // If already loaded this session, hide immediately
+      if (hasLoaded) {
+        overlay.style.display = 'none';
+        return;
+      }
+
+      // Show loading overlay (JS-enabled clients only)
+      overlay.style.display = 'flex';
+
+      // Mark as loaded for this session
+      sessionStorage.setItem('oui-chef-loaded', 'true');
+
+      // Animation timeline
+      const DURATION = prefersReducedMotion ? 0 : 2500; // 2.5s max, 0 if reduced motion
+      const FADE_DURATION = prefersReducedMotion ? 0 : 500;
+
+      let hideTimeout;
+      let loadFired = false;
+
+      function hideOverlay() {
+        if (loadFired) return;
+        loadFired = true;
+
+        clearTimeout(hideTimeout);
+
         overlay.classList.add('loading-hidden');
+
         setTimeout(function() {
           overlay.style.display = 'none';
-        }, 500);
+        }, FADE_DURATION);
       }
-    });
+
+      // Maximum timeout - never block longer than 2.5s
+      hideTimeout = setTimeout(hideOverlay, DURATION);
+
+      // Hide when page fully loaded (whichever comes first)
+      function onLoad() {
+        // Only hide if minimum display time has passed (300ms) for smooth UX
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, 300 - elapsed);
+
+        setTimeout(hideOverlay, remaining);
+      }
+
+      const startTime = Date.now();
+
+      if (document.readyState === 'complete') {
+        onLoad();
+      } else {
+        window.addEventListener('load', onLoad, { once: true });
+      }
+
+      // Fallback: ensure overlay is removed even if something goes wrong
+      setTimeout(function() {
+        if (!loadFired) hideOverlay();
+      }, 5000);
+
+    })();
   </script>
 </body>
 </html>
