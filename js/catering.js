@@ -6,10 +6,10 @@ const CATERING_DATA = {
   intro: "Bring the truck to your event. Pizzas are baked fresh on site. Perfect for weddings, birthdays, corporate events, and special gatherings.",
   diningPackage: {
     name: "Dining Package",
-    price: 1400,
+    price: 1550,
     taxNote: "Price plus tax",
     details: [
-      "$1,400 plus tax",
+      "$1,550 plus tax",
       "2 hours of service",
       "Serves up to 65 people",
       "4 pizzas of your choice",
@@ -24,13 +24,13 @@ const CATERING_DATA = {
   },
   pizzaPackage: {
     name: "Pizza Package",
-    price: 1400,
+    price: 1550,
     taxNote: "Price plus tax",
     details: [
-      "$1,400 plus tax",
+      "$1,550 plus tax",
       "Choose 7 pizzas of your choice",
       "2 hours of service",
-      "Serves up to 65 people"
+      "Serves up to 60 people"
     ]
   },
   pizzaOptions: {
@@ -38,20 +38,23 @@ const CATERING_DATA = {
     note: "Select from these pizzas for the Dining Package (4 pizzas) or Pizza Package (7 pizzas).",
     items: [
       { name: "Pepperoni", description: "San Marzano tomato sauce, fresh mozzarella, pepperoni, spicy honey drizzle" },
-      { name: "Funghi", description: "Ricotta, mozzarella, sautéed mushrooms, caramelized onions, truffle oil" },
+      { name: "Funghi", description: "Ricotta, mozzarella, sautéed mushrooms, caramelized onions, spinach, truffle oil" },
       { name: "Margherita", description: "Fresh mozzarella, basil, olive oil, sea salt, San Marzano tomato sauce" },
       { name: "Chicken Pastor", description: "Adobo-marinated chicken, caramelized pineapple, white onions" },
       { name: "Bianca", description: "Ricotta, mozzarella, prosciutto, arugula, balsamic glaze" },
       { name: "Roasted Corn", description: "Roasted corn, bacon, caramelized onions, mozzarella, spicy mayo" },
-      { name: "Pulled Pork", description: "Pulled pork, barbecue sauce, mozzarella, red onions, pickles" },
+      { name: "Pulled Pork", description: "Pulled pork, barbecue sauce, fresh mozzarella, red onions, pickles" },
       { name: "Sausage, Peppers & Onions", description: "Italian sausage, sautéed bell peppers, caramelized onions, mozzarella" },
+      { name: "Dulce Picante", description: "Pesto, charred pepperoni, hot sausage, mozzarella, spicy honey" },
+      { name: "Roasted Brussels Sprouts", description: "Roasted Brussels sprouts, grilled chicken, fresh mozzarella, roasted garlic sauce" },
+      { name: "Chorizo Chipotle", description: "Mexican chorizo, creamy chipotle sauce, white onions, fresh jalapeños" },
       { name: "Meat Lover's", description: "Mozzarella, meatballs, sausage, pepperoni" },
       { name: "Pesto", description: "Pesto, mozzarella, fire-roasted tomatoes, red onions, balsamic glaze" },
-      { name: "Fig", description: "Mozzarella, figs, arugula, white balsamic glaze" },
+      { name: "Fig", description: "Fig jam, fresh mozzarella, prosciutto, fresh arugula, fig glaze" },
       { name: "Chicken Vodka", description: "Vodka sauce, mozzarella, chicken, chili flakes, basil, Parmesan" },
-      { name: "Diavola", description: "Spicy San Marzano tomato sauce, mozzarella, red onions, basil, olive oil" },
-      { name: "Bacon Ranch", description: "Fire-roasted tomatoes, smoky mozzarella, bacon, pickled onions, ranch" },
-      { name: "Vegetarian", description: "Roasted zucchini, sun-dried tomatoes, spinach, cherry tomatoes, San Marzano tomato sauce" },
+      { name: "Diavola", description: "Spicy soppressata, red onions, San Marzano tomato, fresh mozzarella, creamy stracciatella, fresh basil, hot honey" },
+      { name: "Bacon Ranch", description: "Fire-roasted tomatoes, fresh mozzarella, bacon, pickled onions, ranch" },
+      { name: "Vegetarian", description: "San Marzano tomato, fresh mozzarella, roasted zucchini, fresh spinach, mushrooms, cherry tomatoes" },
       { name: "Pesto Mortadella", description: "Pesto sauce, fresh mozzarella, cherry tomatoes, toasted pistachios" }
     ]
   },
@@ -59,7 +62,7 @@ const CATERING_DATA = {
     title: "Catering Desserts",
     items: [
       { name: "Nutella Pizza", description: "Nutella, strawberries, bananas, powdered sugar" },
-      { name: "Mini Italian Cannolis", description: "Ricotta, drizzled with Nutella" }
+      { name: "Mini Italian Cannolis", description: "Crispy cannoli shells filled with creamy ricotta, drizzled with Nutella" }
     ]
   },
   pastaTrays: {
