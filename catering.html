@@ -13,7 +13,7 @@
   <meta property="og:image" content="images/oui-chef-pizza-truck.webp">
   <meta property="og:url" content="https://ouichefpizza.com/catering.html">
   <meta property="og:site_name" content="Oui Chef Pizza">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="index, follow">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -136,20 +136,39 @@
     </header>
 
     <div class="container">
-      <!-- Coming Soon Notice -->
-      <section class="coming-soon" style="text-align: center; padding: var(--space-3xl) var(--space-xl); max-width: 600px; margin: 0 auto;">
-        <div style="font-size: 4rem; margin-bottom: var(--space-lg);">🚧</div>
-        <h2 style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); margin-bottom: var(--space-md);">Coming Soon</h2>
-        <p style="font-size: 1.125rem; color: var(--color-cream-muted); margin-bottom: var(--space-xl); line-height: 1.6;">
-          We're cooking up something special! Our new catering page is being rebuilt with fresh options and easier booking.
-        </p>
-        <p style="font-size: 1rem; color: var(--color-cream-muted); margin-bottom: var(--space-xl);">
-          In the meantime, please <a href="contact.html" style="color: var(--color-green-light); font-weight: 600;">contact us directly</a> for catering inquiries.
-        </p>
-        <a href="contact.html" class="btn btn-primary" style="min-width: 200px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-          Contact Us for Catering
-        </a>
+      <!-- Dining Package -->
+      <section aria-labelledby="dining-package-title">
+        <div id="dining-package"></div>
+      </section>
+
+      <!-- Pizza Package -->
+      <section aria-labelledby="pizza-package-title">
+        <div id="pizza-package"></div>
+      </section>
+
+      <!-- Pizza Options -->
+      <section aria-labelledby="pizza-options-title">
+        <div id="catering-pizza-options"></div>
+      </section>
+
+      <!-- Desserts -->
+      <section aria-labelledby="desserts-title">
+        <div id="catering-desserts"></div>
+      </section>
+
+      <!-- Pasta Trays -->
+      <section aria-labelledby="pasta-trays-title">
+        <div id="catering-pasta-trays"></div>
+      </section>
+
+      <!-- Caesar Salad -->
+      <section aria-labelledby="caesar-salad-title">
+        <div id="catering-caesar-salad"></div>
+      </section>
+
+      <!-- Booking CTA -->
+      <section aria-labelledby="booking-title">
+        <div id="catering-booking"></div>
       </section>
     </div>
   </main>
@@ -188,6 +207,8 @@
   </footer>
 
   <!-- Scripts -->
+  <script src="js/catering.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/catering-page.js"></script>
 </body>
 </html>
