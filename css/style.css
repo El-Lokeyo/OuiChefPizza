@@ -1925,6 +1925,70 @@ a:active { color: var(--color-red-light); }
   }
 }
 
+/* Wing sauce choices: one box per flavor */
+.flavor-options {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  list-style: none;
+  padding: 0;
+}
+
+.flavor-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-sm);
+  text-align: center;
+  background: var(--color-chalkboard);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+}
+
+.flavor-icon {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Phones: one flavor per row, icon on the left */
+@media (max-width: 559px) {
+  .flavor-option {
+    display: grid;
+    grid-template-columns: 4.25rem 1fr;
+    align-items: center;
+    column-gap: var(--space-sm);
+    text-align: left;
+  }
+
+  .flavor-icon {
+    grid-row: 1 / span 2;
+    text-align: center;
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 560px) {
+  .flavor-options {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.flavor-name {
+  color: var(--color-cream);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+.flavor-note {
+  color: var(--color-cream-muted);
+  font-size: 0.8125rem;
+}
+
 .pasta-option-image {
   display: block;
   width: 110px;
@@ -2939,4 +3003,7 @@ img, video, iframe {
   .popular-card {
     border: 2px solid currentColor;
   }
+}
+.nowrap {
+  white-space: nowrap;
 }
