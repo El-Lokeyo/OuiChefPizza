@@ -196,13 +196,20 @@ svg {
   position: relative;
 }
 
+/* Ring sits around the logo, not around the whole block of text */
+.loading-logo-wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .loading-ring {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 160px;
-  height: 160px;
+  inset: 0;
   pointer-events: none;
 }
 
@@ -244,8 +251,13 @@ svg {
   position: relative;
   z-index: 1;
   animation: logo-pulse 2.5s ease-in-out infinite;
-  margin-bottom: var(--space-lg);
   filter: drop-shadow(0 8px 24px rgba(0, 146, 69, 0.25));
+}
+
+.loading-logo img {
+  display: block;
+  width: 130px;
+  height: auto;
 }
 
 @keyframes logo-pulse {

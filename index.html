@@ -114,13 +114,15 @@
   <!-- Loading Overlay -->
   <div id="loading-overlay" class="loading-overlay" role="status" aria-label="Loading" aria-live="polite">
     <div class="loading-content">
-      <div class="loading-ring" aria-hidden="true">
-        <div class="loading-ring-segment loading-ring-green"></div>
-        <div class="loading-ring-segment loading-ring-white"></div>
-        <div class="loading-ring-segment loading-ring-red"></div>
-      </div>
-      <div class="loading-logo">
-        <img src="images/oui-chef-pizza-logo.webp" alt="Oui Chef Pizza" width="120" height="120" loading="eager">
+      <div class="loading-logo-wrap">
+        <div class="loading-ring" aria-hidden="true">
+          <div class="loading-ring-segment loading-ring-green"></div>
+          <div class="loading-ring-segment loading-ring-white"></div>
+          <div class="loading-ring-segment loading-ring-red"></div>
+        </div>
+        <div class="loading-logo">
+          <img src="images/oui-chef-pizza-logo.webp" alt="Oui Chef Pizza" width="130" height="114" loading="eager">
+        </div>
       </div>
       <p class="loading-title">LOADING...</p>
       <p class="loading-catchphrase">Italian roots. Mexican soul.</p>
@@ -522,9 +524,9 @@
 
       // Hide when page fully loaded (whichever comes first)
       function onLoad() {
-        // Only hide if minimum display time has passed (300ms) for smooth UX
+        // Keep it up long enough for the animation to play (1.8s), unless reduced motion
         const elapsed = Date.now() - startTime;
-        const remaining = Math.max(0, 300 - elapsed);
+        const remaining = Math.max(0, (prefersReducedMotion ? 0 : 1800) - elapsed);
 
         setTimeout(hideOverlay, remaining);
       }
