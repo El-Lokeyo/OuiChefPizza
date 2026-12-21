@@ -1870,6 +1870,19 @@ a:active { color: var(--color-red-light); }
   line-height: 1.5;
 }
 
+/* Item names highlighted like the printed menu: red and green bands, alternating */
+.menu-item-name {
+  display: inline-block;
+  padding: 0.15em 1.2em 0.15em 0.5em;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--color-red) 75%, transparent);
+  color: var(--color-white);
+}
+
+.menu-item:nth-child(even) .menu-item-name {
+  background: linear-gradient(90deg, var(--color-green) 75%, transparent);
+}
+
 /* Menu item photos (cropped from the printed menu, so kept small) */
 .menu-item.has-image {
   grid-template-columns: 1fr 80px;
