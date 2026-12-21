@@ -2399,6 +2399,30 @@ a:active { color: var(--color-red-light); }
   max-width: 100%;
 }
 
+/* 3 columns: center a last pizza that would sit alone on the left */
+@media (min-width: 1000px) {
+  .catering-pizza-card:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+.caesar-card {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.caesar-card .catering-package-header {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.caesar-card p {
+  color: var(--color-cream);
+}
+
 .catering-pizza-card {
   min-width: 0;
 }

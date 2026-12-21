@@ -57,7 +57,7 @@
         </div>
         <div class="small-event-text">
           <h2 class="small-event-title">${escapeHtml(info.title)}</h2>
-          <p>${escapeHtml(info.text)}</p>
+          <p>For events with fewer than ${info.guestLimit} guests, catering is $${formatPrice(info.pricePerPerson)} per person.</p>
           <p class="tax-note">Price plus tax</p>
         </div>
       </aside>
@@ -198,17 +198,15 @@
     if (!container || !data) return;
 
     let html = `
-      <article class="catering-package" style="max-width: 500px; margin: 0 auto;">
-        <header class="catering-package-header" style="justify-content: center; text-align: center;">
+      <article class="catering-package caesar-card">
+        <header class="catering-package-header">
+          <h3 id="${headingId}" class="catering-package-title">${escapeHtml(data.title)}</h3>
           <div>
-            <h3 id="${headingId}" class="catering-package-title">${escapeHtml(data.title)}</h3>
+            <span class="catering-package-price">$${formatPrice(data.price)}</span>
             <span class="catering-package-tax">${escapeHtml(data.taxNote)}</span>
           </div>
-          <div style="text-align: right;">
-            <span class="catering-package-price">$${formatPrice(data.price)}</span>
-          </div>
         </header>
-        <p style="color: var(--color-cream); text-align: center;">${escapeHtml(data.description)}</p>
+        <p>${escapeHtml(data.description)}</p>
       </article>
     `;
     container.innerHTML = html;
