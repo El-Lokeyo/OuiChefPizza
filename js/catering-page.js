@@ -66,6 +66,10 @@
 
     html += `</ul>`;
 
+    if (pkg.image) {
+      html += `<img class="catering-package-image" src="${escapeHtml(pkg.image)}" alt="${escapeHtml(pkg.imageAlt)}" loading="lazy">`;
+    }
+
     if (pkg.note) {
       html += `<p class="catering-package-note">${pkg.note}</p>`;
     }

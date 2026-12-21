@@ -25,6 +25,8 @@ const CATERING_DATA = {
   pizzaPackage: {
     name: "Pizza Package",
     price: 1550,
+    image: "images/catering-pizza-spread.webp",
+    imageAlt: "Eight Oui Chef pizzas lined up on a serving counter under a lit-up PIZZA sign",
     taxNote: "Price plus tax",
     details: [
       "$1,550 plus tax",
