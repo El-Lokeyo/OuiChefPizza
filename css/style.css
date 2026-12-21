@@ -1937,19 +1937,31 @@ a:active { color: var(--color-red-light); }
 }
 
 .flavor-option {
+  --flavor-color: var(--color-red);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: var(--space-sm);
+  padding: var(--space-md) var(--space-sm);
   text-align: center;
-  background: var(--color-chalkboard);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--flavor-color) 22%, transparent), var(--color-chalkboard) 85%);
+  border: 1px solid color-mix(in srgb, var(--flavor-color) 55%, transparent);
+  border-top: 4px solid var(--flavor-color);
+  border-radius: var(--radius-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.flavor-option:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--flavor-color) 35%, transparent);
+}
+
+/* Buffalo red, BBQ smoky brown, Mango Habanero orange */
+.flavor-option:nth-child(2) { --flavor-color: #b5652b; }
+.flavor-option:nth-child(3) { --flavor-color: #f28c1b; }
+
 .flavor-icon {
-  font-size: 1.75rem;
+  font-size: 2.25rem;
   line-height: 1.2;
   white-space: nowrap;
 }
