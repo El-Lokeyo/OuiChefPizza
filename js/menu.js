@@ -107,7 +107,12 @@ const MENU_DATA = {
         name: "Crispy Chicken Wings",
         image: "images/menu/chicken-wings.webp",
         price: 11.99,
-        description: "Tossed in your choice of hot sauce, BBQ, or mango habanero"
+        description: "Tossed in your choice of sauce:",
+        flavors: [
+          { name: "Buffalo Hot Sauce", icon: "🔥", note: "Hot & tangy" },
+          { name: "BBQ", icon: "🍖", note: "Sweet & smoky" },
+          { name: "Mango Habanero", icon: "🥭🌶️", note: "Sweet heat" }
+        ]
       }
     ]
   },

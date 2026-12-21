@@ -3,14 +3,19 @@
 // Prices are plus tax (stated once per section on the page).
 
 const CATERING_DATA = {
-  intro: "Bring the truck to your event. Pizzas are baked fresh on site. Perfect for weddings, birthdays, corporate events, and special gatherings.",
+  intro: "Let Oui Chef bring the flavor to your next celebration. Hand-crafted pizzas, fresh pasta, and sweet treats your guests will be talking about long after the party. Perfect for weddings, birthdays, corporate events, and special gatherings.",
+  smallEvent: {
+    title: "Smaller event?",
+    guestLimit: 40,
+    pricePerPerson: 35
+  },
   diningPackage: {
     name: "Dining Package",
     price: 1550,
     taxNote: "Price plus tax",
     details: [
       "2 hours of service",
-      "Serves up to 65 people",
+      "Serves up to 60 people",
       "4 pizzas of your choice",
       "1 pasta: penne, rigatoni, or fettuccine",
       "Sauce choices: vodka, Alfredo, marinara, pesto, or garlic oil",
