@@ -157,7 +157,8 @@
     let html = '<div class="menu-grid">';
     items.forEach(item => {
       html += `
-        <article class="menu-item">
+        <article class="menu-item${item.image ? ' has-image' : ''}">
+          ${item.image ? `<img class="menu-item-image" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy">` : ''}
           <header class="menu-item-header">
             <h3 class="menu-item-name">${escapeHtml(item.name)}</h3>
             <span class="menu-item-price">$${formatPrice(item.price)}</span>
