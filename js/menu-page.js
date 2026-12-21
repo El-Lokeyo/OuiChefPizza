@@ -137,7 +137,8 @@
     let html = '<div class="menu-grid">';
     items.forEach(item => {
       html += `
-        <article class="menu-item">
+        <article class="menu-item${item.image ? ' has-image' : ''}">
+          ${item.image ? `<img class="menu-item-image" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy">` : ''}
           <header class="menu-item-header">
             <h3 class="menu-item-name">${escapeHtml(item.name)}</h3>
             <span class="menu-item-price">$${formatPrice(item.price)}</span>
@@ -156,7 +157,8 @@
     let html = '<div class="menu-grid">';
     items.forEach(item => {
       html += `
-        <article class="menu-item">
+        <article class="menu-item${item.image ? ' has-image' : ''}">
+          ${item.image ? `<img class="menu-item-image" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy">` : ''}
           <header class="menu-item-header">
             <h3 class="menu-item-name">${escapeHtml(item.name)}</h3>
             <span class="menu-item-price">$${formatPrice(item.price)}</span>
@@ -179,6 +181,7 @@
     html += `
       <div class="pasta-option-group">
         <span class="pasta-option-label">Choose a pasta</span>
+          ${data.images?.pastas ? `<img class="pasta-option-image" src="${escapeHtml(data.images.pastas)}" alt="" loading="lazy">` : ''}
         <div class="pasta-option-tags">
           ${data.pastas.map(p => `<span class="pasta-tag">${escapeHtml(p)}</span>`).join('')}
         </div>
@@ -189,6 +192,7 @@
     html += `
       <div class="pasta-option-group">
         <span class="pasta-option-label">Choose a sauce</span>
+          ${data.images?.sauces ? `<img class="pasta-option-image" src="${escapeHtml(data.images.sauces)}" alt="" loading="lazy">` : ''}
         <div class="pasta-option-tags">
           ${data.sauces.map(s => `<span class="pasta-tag">${escapeHtml(s)}</span>`).join('')}
         </div>
@@ -200,6 +204,7 @@
       html += `
         <div class="pasta-option-group">
           <span class="pasta-option-label">Extra toppings</span>
+          ${data.images?.toppings ? `<img class="pasta-option-image" src="${escapeHtml(data.images.toppings)}" alt="" loading="lazy">` : ''}
           <div class="pasta-option-tags">
             ${data.toppings.map(t => `
               <span class="pasta-tag extra">${escapeHtml(t.name)} +$${formatPrice(t.price)}</span>
@@ -242,7 +247,8 @@
 
   function formatPrice(price) {
     if (price === null || price === undefined) return '';
-    return Number(price).toFixed(2).replace(/\.00$/, '');
+    const n = Number(price);
+    return n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
   }
 
   // ============================================

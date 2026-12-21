@@ -66,6 +66,10 @@
 
     html += `</ul>`;
 
+    if (pkg.image) {
+      html += `<img class="catering-package-image" src="${escapeHtml(pkg.image)}" alt="${escapeHtml(pkg.imageAlt)}" loading="lazy">`;
+    }
+
     if (pkg.note) {
       html += `<p class="catering-package-note">${pkg.note}</p>`;
     }
@@ -231,7 +235,8 @@
 
   function formatPrice(price) {
     if (price === null || price === undefined) return '';
-    return Number(price).toFixed(2).replace(/\.00$/, '');
+    const n = Number(price);
+    return n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
   }
 
   // ============================================

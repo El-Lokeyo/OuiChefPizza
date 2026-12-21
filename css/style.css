@@ -68,6 +68,7 @@
 }
 
 html {
+  font-size: 112.5%; /* 18px base: bigger text everywhere, spacing scales with it */
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   overflow-x: clip; /* Prevent horizontal scroll from layout issues */
@@ -195,13 +196,20 @@ svg {
   position: relative;
 }
 
+/* Ring sits around the logo, not around the whole block of text */
+.loading-logo-wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .loading-ring {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 160px;
-  height: 160px;
+  inset: 0;
   pointer-events: none;
 }
 
@@ -243,8 +251,13 @@ svg {
   position: relative;
   z-index: 1;
   animation: logo-pulse 2.5s ease-in-out infinite;
-  margin-bottom: var(--space-lg);
   filter: drop-shadow(0 8px 24px rgba(0, 146, 69, 0.25));
+}
+
+.loading-logo img {
+  display: block;
+  width: 130px;
+  height: auto;
 }
 
 @keyframes logo-pulse {
@@ -513,26 +526,41 @@ a:active { color: var(--color-red-light); }
 /* Brand Logo - Official Oui Chef Pizza Logo */
 .brand-logo {
   display: block;
-  width: 58px;
-  height: 58px;
+  width: 68px;
+  height: 68px;
   object-fit: contain;
   flex-shrink: 0;
   background: transparent;
 }
 
-@media (max-width: 600px) {
-  .brand-logo {
-    width: 46px;
-    height: 46px;
-  }
-}
-
 .logo-text {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.875rem;
   font-weight: 400;
   letter-spacing: 0.02em;
   white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .brand-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .logo-text {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .logo-text {
+    font-size: 1.1rem;
+  }
 }
 
 .nav {
@@ -1584,8 +1612,7 @@ a:active { color: var(--color-red-light); }
   text-align: center;
   padding: var(--space-2xl) var(--container-padding) var(--space-xl);
   background: linear-gradient(180deg, var(--color-chalkboard-light) 0%, var(--color-chalkboard) 100%);
-  margin: 0 calc(-1 * var(--container-padding));
-  max-width: 100vw; /* Prevent overflow from negative margins */
+  max-width: 100vw;
   box-sizing: border-box;
 }
 
@@ -1655,7 +1682,6 @@ a:active { color: var(--color-red-light); }
   background: var(--color-chalkboard);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   padding: var(--space-md) var(--container-padding);
-  margin: 0 calc(-1 * var(--container-padding));
   max-width: 100vw;
   box-sizing: border-box;
 }
@@ -1856,6 +1882,57 @@ a:active { color: var(--color-red-light); }
   line-height: 1.5;
 }
 
+/* Item names highlighted like the printed menu: red and green bands, alternating */
+.menu-item-name {
+  display: inline-block;
+  padding: 0.15em 1.2em 0.15em 0.5em;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--color-red) 75%, transparent);
+  color: var(--color-white);
+}
+
+.menu-item:nth-child(even) .menu-item-name {
+  background: linear-gradient(90deg, var(--color-green) 75%, transparent);
+}
+
+/* Menu item photos (cropped from the printed menu, so kept small) */
+.menu-item.has-image {
+  grid-template-columns: 1fr 80px;
+  align-items: center;
+}
+
+.menu-item.has-image .menu-item-image {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.menu-item.has-image .menu-item-header,
+.menu-item.has-image .menu-item-description {
+  grid-column: 1;
+}
+
+@media (min-width: 640px) {
+  .menu-item.has-image {
+    grid-template-columns: 1fr 110px;
+  }
+
+  .menu-item.has-image .menu-item-image {
+    width: 110px;
+    height: 110px;
+  }
+}
+
+.pasta-option-image {
+  display: block;
+  width: 110px;
+  height: 90px;
+  object-fit: contain;
+  margin: var(--space-sm) 0;
+}
+
 /* Pasta Builder */
 .pasta-builder {
   background: var(--color-chalkboard-light);
@@ -1923,7 +2000,6 @@ a:active { color: var(--color-red-light); }
   text-align: center;
   padding: var(--space-2xl) var(--container-padding) var(--space-xl);
   background: linear-gradient(180deg, var(--color-chalkboard-light) 0%, var(--color-chalkboard) 100%);
-  margin: 0 calc(-1 * var(--container-padding));
   max-width: 100vw;
   box-sizing: border-box;
 }
@@ -2032,6 +2108,109 @@ a:active { color: var(--color-red-light); }
   color: var(--color-cream-muted);
   overflow-wrap: anywhere;
   max-width: 100%;
+}
+
+/* Dining + Pizza packages side by side, stacked on small screens */
+.catering-packages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.catering-packages > section,
+.catering-packages > section > div,
+.catering-packages .catering-package {
+  height: 100%;
+  margin-bottom: 0;
+}
+
+.catering-packages .catering-package-details {
+  grid-template-columns: 1fr;
+}
+
+.catering-packages .catering-package {
+  display: flex;
+  flex-direction: column;
+}
+
+.catering-package-image {
+  flex: 1;
+  width: 100%;
+  min-height: 240px;
+  max-height: 420px;
+  margin-top: var(--space-lg);
+  object-fit: cover;
+  object-position: center 65%;
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 768px) {
+  .catering-packages {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Breathing room between catering sections (Caesar Salad was touching the pasta trays) */
+.catering-page .container > section {
+  margin-bottom: var(--space-2xl);
+}
+
+/* Green, white and red line that grows under a catering item after a short hover */
+.catering-package,
+.catering-pizza-card,
+.catering-dessert-card,
+.pasta-tray-card,
+.menu-item,
+.pasta-builder {
+  position: relative;
+  overflow: hidden;
+}
+
+.catering-package::after,
+.catering-pizza-card::after,
+.catering-dessert-card::after,
+.pasta-tray-card::after,
+.menu-item::after,
+.pasta-builder::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg,
+    var(--color-green) 0%,
+    var(--color-green) 33.33%,
+    var(--color-white) 33.33%,
+    var(--color-white) 66.66%,
+    var(--color-red) 66.66%,
+    var(--color-red) 100%
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s ease;
+}
+
+.catering-package:hover::after,
+.catering-pizza-card:hover::after,
+.catering-dessert-card:hover::after,
+.pasta-tray-card:hover::after,
+.menu-item:hover::after,
+.pasta-builder:hover::after {
+  transform: scaleX(1);
+  transition-delay: 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catering-package::after,
+  .catering-pizza-card::after,
+  .catering-dessert-card::after,
+  .pasta-tray-card::after,
+  .menu-item::after,
+  .pasta-builder::after {
+    transition: none;
+  }
 }
 
 /* Catering Pizza Options Grid */
@@ -2226,7 +2405,6 @@ a:active { color: var(--color-red-light); }
   text-align: center;
   padding: var(--space-2xl) var(--container-padding) var(--space-xl);
   background: linear-gradient(180deg, var(--color-chalkboard-light) 0%, var(--color-chalkboard) 100%);
-  margin: 0 calc(-1 * var(--container-padding));
   max-width: 100vw;
   box-sizing: border-box;
 }
