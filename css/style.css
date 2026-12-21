@@ -1708,6 +1708,10 @@ a:active { color: var(--color-red-light); }
   transition: all var(--transition-fast);
   min-height: 44px;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  text-decoration: none;
 }
 
 .category-btn:hover {
@@ -1729,6 +1733,7 @@ a:active { color: var(--color-red-light); }
     padding-bottom: var(--space-sm);
   }
   .category-list {
+    flex-wrap: nowrap;
     justify-content: flex-start;
     padding-bottom: var(--space-xs);
     scrollbar-width: thin;

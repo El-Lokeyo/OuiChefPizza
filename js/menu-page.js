@@ -24,75 +24,79 @@
     const nav = document.getElementById('category-nav');
     if (!nav) return;
 
-    const list = document.createElement('div');
-    list.className = 'category-list';
-    list.setAttribute('role', 'tablist');
-    list.setAttribute('aria-label', 'Menu categories');
+    const list = nav.querySelector('.category-list');
+    if (!list) return;
 
-    CATEGORIES.forEach((cat, index) => {
-      const btn = document.createElement('button');
-      btn.className = 'category-btn' + (cat.id === activeCategory ? ' active' : '');
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', cat.id === activeCategory);
-      btn.setAttribute('aria-controls', `panel-${cat.id}`);
-      btn.setAttribute('id', `tab-${cat.id}`);
-      btn.setAttribute('data-category', cat.id);
-      btn.innerHTML = `<span aria-hidden="true">${cat.icon}</span> ${cat.label}`;
+    CATEGORIES.forEach(cat => {
+      const link = document.createElement('a');
+      link.className = 'category-btn' + (cat.id === activeCategory ? ' active' : '');
+      link.href = `#panel-${cat.id}`;
+      link.setAttribute('data-category', cat.id);
+      if (cat.id === activeCategory) link.setAttribute('aria-current', 'true');
+      link.innerHTML = `<span aria-hidden="true">${cat.icon}</span> ${cat.label}`;
 
-      btn.addEventListener('click', () => switchCategory(cat.id));
-
-      // Keyboard navigation for tabs
-      btn.addEventListener('keydown', (e) => {
-        let newIndex = index;
-        if (e.key === 'ArrowRight') newIndex = (index + 1) % CATEGORIES.length;
-        else if (e.key === 'ArrowLeft') newIndex = (index - 1 + CATEGORIES.length) % CATEGORIES.length;
-        else if (e.key === 'Home') newIndex = 0;
-        else if (e.key === 'End') newIndex = CATEGORIES.length - 1;
-        else return;
-
+      link.addEventListener('click', (e) => {
         e.preventDefault();
-        const newCat = CATEGORIES[newIndex];
-        switchCategory(newCat.id);
-        document.getElementById(`tab-${newCat.id}`)?.focus();
+        scrollToCategory(cat.id);
       });
 
-      list.appendChild(btn);
+      list.appendChild(link);
     });
-
-    nav.appendChild(list);
   }
 
-  function switchCategory(categoryId) {
-    activeCategory = categoryId;
+  // Height of the fixed header plus the sticky category bar, so a section lands just below them
+  function stickyOffset() {
+    const header = document.querySelector('.header');
+    const nav = document.getElementById('category-nav');
+    return (header?.offsetHeight || 0) + (nav?.offsetHeight || 0);
+  }
 
-    // Update button states
+  function scrollToCategory(categoryId) {
+    const section = document.getElementById(`panel-${categoryId}`);
+    if (!section) return;
+    const top = section.getBoundingClientRect().top + window.scrollY - stickyOffset() + 1;
+    window.scrollTo({ top, behavior: 'smooth' });
+    history.replaceState(null, '', `#panel-${categoryId}`);
+    setActive(categoryId);
+  }
+
+  function setActive(categoryId) {
+    if (categoryId === activeCategory) return;
+    activeCategory = categoryId;
     document.querySelectorAll('.category-btn').forEach(btn => {
       const isActive = btn.dataset.category === categoryId;
       btn.classList.toggle('active', isActive);
-      btn.setAttribute('aria-selected', isActive);
-    });
-
-    // Update panel visibility
-    document.querySelectorAll('.menu-section').forEach(section => {
-      const isActive = section.id === `panel-${categoryId}`;
-      section.classList.toggle('hidden', !isActive);
-      section.setAttribute('aria-hidden', !isActive);
-    });
-
-    // Scroll to top of menu content on mobile
-    if (window.innerWidth < 768) {
-      const menuContent = document.querySelector('.menu-content');
-      if (menuContent) {
-        menuContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (isActive) {
+        btn.setAttribute('aria-current', 'true');
+        // Keep the highlighted pill visible when the bar scrolls sideways on phones
+        const list = btn.parentElement;
+        list.scrollTo({ left: btn.offsetLeft - (list.clientWidth - btn.offsetWidth) / 2, behavior: 'smooth' });
+      } else {
+        btn.removeAttribute('aria-current');
       }
+    });
+  }
+
+  // Highlight the category whose section is currently under the sticky bar
+  function updateActiveOnScroll() {
+    const line = stickyOffset() + 8;
+    let current = CATEGORIES[0].id;
+    for (const cat of CATEGORIES) {
+      const section = document.getElementById(`panel-${cat.id}`);
+      if (section && section.getBoundingClientRect().top <= line) current = cat.id;
     }
+    // At the very bottom, the last short section may never reach the bar
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      current = CATEGORIES[CATEGORIES.length - 1].id;
+    }
+    setActive(current);
   }
 
   function renderMenuSection(category) {
     const data = window.MENU_DATA?.[category.id];
     if (!data) return '';
 
-    let html = `<section id="panel-${category.id}" class="menu-section${category.id !== activeCategory ? ' hidden' : ''}" role="tabpanel" aria-labelledby="tab-${category.id}" aria-hidden="${category.id !== activeCategory}">`;
+    let html = `<section id="panel-${category.id}" class="menu-section">`;
 
     // Section title with tax note - Italian tricolor alternating colors
     const tricolorColors = ['var(--italian-green-bright)', 'var(--italian-white)', 'var(--italian-red-bright)'];
@@ -276,6 +280,19 @@
 
     renderCategoryNav();
     renderAllSections();
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { updateActiveOnScroll(); ticking = false; });
+    }, { passive: true });
+
+    // Opening menu.html#panel-pasta lands on that section
+    const fromHash = location.hash.replace('#panel-', '');
+    if (CATEGORIES.some(c => c.id === fromHash)) {
+      window.addEventListener('load', () => scrollToCategory(fromHash));
+    }
   }
 
   init();
@@ -284,7 +301,7 @@
   window.MenuPage = {
     renderCategoryNav,
     renderMenuSection,
-    switchCategory,
+    scrollToCategory,
     CATEGORIES
   };
 })();
