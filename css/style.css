@@ -514,26 +514,41 @@ a:active { color: var(--color-red-light); }
 /* Brand Logo - Official Oui Chef Pizza Logo */
 .brand-logo {
   display: block;
-  width: 58px;
-  height: 58px;
+  width: 68px;
+  height: 68px;
   object-fit: contain;
   flex-shrink: 0;
   background: transparent;
 }
 
-@media (max-width: 600px) {
-  .brand-logo {
-    width: 46px;
-    height: 46px;
-  }
-}
-
 .logo-text {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.875rem;
   font-weight: 400;
   letter-spacing: 0.02em;
   white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .brand-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .logo-text {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .logo-text {
+    font-size: 1.1rem;
+  }
 }
 
 .nav {
