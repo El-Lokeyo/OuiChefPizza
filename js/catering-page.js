@@ -13,6 +13,7 @@
 
     // Render intro
     renderIntro(data.intro);
+    renderSmallEvent(data.smallEvent);
 
     // Render packages with heading IDs for accessibility
     renderPackage('dining-package', data.diningPackage, 'dining-package-title');
@@ -41,6 +42,25 @@
     container.innerHTML = `
       <p class="catering-intro-text">${escapeHtml(introText)}</p>
       <p class="tax-note">Prices plus tax</p>
+    `;
+  }
+
+  function renderSmallEvent(info) {
+    const container = document.getElementById('catering-small-event');
+    if (!container || !info) return;
+
+    container.innerHTML = `
+      <aside class="small-event-callout" aria-label="Pricing for smaller events">
+        <div class="small-event-price">
+          <span class="small-event-amount">$${formatPrice(info.pricePerPerson)}</span>
+          <span class="small-event-unit">per person</span>
+        </div>
+        <div class="small-event-text">
+          <h2 class="small-event-title">${escapeHtml(info.title)}</h2>
+          <p>${escapeHtml(info.text)}</p>
+          <p class="tax-note">Price plus tax</p>
+        </div>
+      </aside>
     `;
   }
 
@@ -87,7 +107,7 @@
         <h2 id="${headingId}">${escapeHtml(data.title)}</h2>
         <span class="menu-tax-note">Included in packages above</span>
       </header>
-      <p style="color: var(--color-cream-muted); margin-bottom: var(--space-lg); text-align: center; max-width: 700px; margin-left: auto; margin-right: auto;">${escapeHtml(data.note)}</p>
+      <p style="color: var(--color-cream-muted); margin-bottom: var(--space-lg); text-align: center; text-wrap: balance; max-width: 700px; margin-left: auto; margin-right: auto;">${escapeHtml(data.note)}</p>
       <div class="catering-pizza-grid">
     `;
 

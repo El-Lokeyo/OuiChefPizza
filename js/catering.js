@@ -4,6 +4,11 @@
 
 const CATERING_DATA = {
   intro: "Let Oui Chef bring the flavor to your next celebration. Hand-crafted pizzas, fresh pasta, and sweet treats your guests will be talking about long after the party. Perfect for weddings, birthdays, corporate events, and special gatherings.",
+  smallEvent: {
+    title: "Smaller event?",
+    pricePerPerson: 35,
+    text: "For events with fewer than 40 guests, catering is $35 per person."
+  },
   diningPackage: {
     name: "Dining Package",
     price: 1550,
