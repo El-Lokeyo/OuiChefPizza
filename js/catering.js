@@ -72,7 +72,7 @@ const CATERING_DATA = {
       { name: "Full Tray", price: 80, description: "Perfect for larger gatherings" },
       { name: "Half Tray", price: 45, description: "Ideal for smaller groups" }
     ],
-    pastas: ["Penne", "Linguine", "Rigatoni"],
+    pastas: ["Penne", "Fettuccine", "Rigatoni"],
     sauces: ["Vodka", "Alfredo", "Marinara", "Pesto"],
     toppings: [
       { name: "Fresh Meatballs", price: null },

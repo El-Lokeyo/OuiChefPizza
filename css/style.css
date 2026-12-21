@@ -1857,12 +1857,12 @@ a:active { color: var(--color-red-light); }
 
 /* Menu item photos (cropped from the printed menu, so kept small) */
 .menu-item.has-image {
-  grid-template-columns: 80px 1fr;
+  grid-template-columns: 1fr 80px;
   align-items: center;
 }
 
 .menu-item.has-image .menu-item-image {
-  grid-column: 1;
+  grid-column: 2;
   grid-row: 1 / span 2;
   width: 80px;
   height: 80px;
@@ -1871,12 +1871,12 @@ a:active { color: var(--color-red-light); }
 
 .menu-item.has-image .menu-item-header,
 .menu-item.has-image .menu-item-description {
-  grid-column: 2;
+  grid-column: 1;
 }
 
 @media (min-width: 640px) {
   .menu-item.has-image {
-    grid-template-columns: 110px 1fr;
+    grid-template-columns: 1fr 110px;
   }
 
   .menu-item.has-image .menu-item-image {
