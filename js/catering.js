@@ -9,7 +9,6 @@ const CATERING_DATA = {
     price: 1550,
     taxNote: "Price plus tax",
     details: [
-      "$1,550 plus tax",
       "2 hours of service",
       "Serves up to 65 people",
       "4 pizzas of your choice",
@@ -29,7 +28,6 @@ const CATERING_DATA = {
     imageAlt: "Eight Oui Chef pizzas lined up on a serving counter under a lit-up PIZZA sign",
     taxNote: "Price plus tax",
     details: [
-      "$1,550 plus tax",
       "Choose 7 pizzas of your choice",
       "2 hours of service",
       "Serves up to 60 people"
