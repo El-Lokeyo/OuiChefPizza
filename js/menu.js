@@ -50,7 +50,7 @@ const MENU_DATA = {
         description: "Creamy vodka sauce, fresh mozzarella, grilled chicken, fresh basil, Parmesan cheese"
       },
       {
-        name: "Meat Lover",
+        name: "Meat Lover's",
         image: "images/menu/meat-lover.webp",
         price: 17,
         description: "San Marzano tomato sauce, fresh mozzarella, sweet Italian sausage, pepperoni, meatballs"
