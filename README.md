@@ -12,7 +12,7 @@ ouichefpizza/
 ├── menu.html           # Regular menu page
 ├── catering.html       # Catering menu page
 ├── contact.html        # Contact page
-├── favicon.svg         # Pizza-slice favicon
+├── favicon.ico         # Oui Chef Pizza logo tab icon (PNG versions in images/)
 ├── css/
 │   └── style.css       # All styles (mobile-first, responsive)
 ├── js/
