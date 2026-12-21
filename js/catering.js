@@ -3,21 +3,26 @@
 // Prices are plus tax (stated once per section on the page).
 
 const CATERING_DATA = {
-  intro: "Bring the truck to your event. Pizzas are baked fresh on site. Perfect for weddings, birthdays, corporate events, and special gatherings.",
+  intro: "Let Oui Chef bring the flavor to your next celebration. Hand-crafted pizzas, fresh pasta, and sweet treats your guests will be talking about long after the party. Perfect for weddings, birthdays, corporate events, and special gatherings.",
+  smallEvent: {
+    title: "Smaller event?",
+    guestLimit: 40,
+    pricePerPerson: 35
+  },
   diningPackage: {
     name: "Dining Package",
     price: 1550,
     taxNote: "Price plus tax",
     details: [
       "2 hours of service",
-      "Serves up to 65 people",
+      "Serves up to 60 people",
       "4 pizzas of your choice",
       "1 pasta: penne, rigatoni, or fettuccine",
       "Sauce choices: vodka, Alfredo, marinara, pesto, or garlic oil",
       "1 salad: mixed greens or Caesar",
       "Freshly baked garlic bread",
       "Dessert: Nutella pizza or cannolis",
-      "1 hour and 30 minutes for pizzas and main meal",
+      "1 hour and 30 minutes for pizzas and the main meal",
       "30 minutes for dessert"
     ]
   },
@@ -28,7 +33,7 @@ const CATERING_DATA = {
     imageAlt: "Eight Oui Chef pizzas lined up on a serving counter under a lit-up PIZZA sign",
     taxNote: "Price plus tax",
     details: [
-      "Choose 7 pizzas of your choice",
+      "7 pizzas of your choice",
       "2 hours of service",
       "Serves up to 60 people"
     ]
@@ -78,7 +83,7 @@ const CATERING_DATA = {
       { name: "Fresh Meatballs", price: null },
       { name: "Chicken", price: null }
     ],
-    toppingsNote: "Extra-cost toppings available (fresh meatballs, chicken) — ask for pricing"
+    toppingsNote: "Extra toppings (fresh meatballs, chicken) are available for an added cost. Ask us for pricing."
   },
   caesarSalad: {
     title: "Caesar Salad",

@@ -148,6 +148,9 @@
             <span class="menu-item-price">$${formatPrice(item.price)}</span>
           </header>
           <p class="menu-item-description">${escapeHtml(item.description)}</p>
+          ${item.flavors ? `<ul class="flavor-options">${item.flavors.map(f => `
+            <li class="flavor-option"><span class="flavor-icon" aria-hidden="true">${escapeHtml(f.icon)}</span><span class="flavor-name">${escapeHtml(f.name)}</span><span class="flavor-note">${escapeHtml(f.note)}</span></li>`).join('')}
+          </ul>` : ''}
         </article>
       `;
     });

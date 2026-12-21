@@ -13,6 +13,7 @@
 
     // Render intro
     renderIntro(data.intro);
+    renderSmallEvent(data.smallEvent);
 
     // Render packages with heading IDs for accessibility
     renderPackage('dining-package', data.diningPackage, 'dining-package-title');
@@ -41,6 +42,25 @@
     container.innerHTML = `
       <p class="catering-intro-text">${escapeHtml(introText)}</p>
       <p class="tax-note">Prices plus tax</p>
+    `;
+  }
+
+  function renderSmallEvent(info) {
+    const container = document.getElementById('catering-small-event');
+    if (!container || !info) return;
+
+    container.innerHTML = `
+      <aside class="small-event-callout" aria-label="Pricing for smaller events">
+        <div class="small-event-price">
+          <span class="small-event-amount">$${formatPrice(info.pricePerPerson)}</span>
+          <span class="small-event-unit">per person</span>
+        </div>
+        <div class="small-event-text">
+          <h2 class="small-event-title">${escapeHtml(info.title)}</h2>
+          <p>For events with fewer than ${info.guestLimit} guests, catering is $${formatPrice(info.pricePerPerson)} per person.</p>
+          <p class="tax-note">Price plus tax</p>
+        </div>
+      </aside>
     `;
   }
 
@@ -87,7 +107,7 @@
         <h2 id="${headingId}">${escapeHtml(data.title)}</h2>
         <span class="menu-tax-note">Included in packages above</span>
       </header>
-      <p style="color: var(--color-cream-muted); margin-bottom: var(--space-lg); text-align: center; max-width: 700px; margin-left: auto; margin-right: auto;">${escapeHtml(data.note)}</p>
+      <p style="color: var(--color-cream-muted); margin-bottom: var(--space-lg); text-align: center; text-wrap: balance; max-width: 700px; margin-left: auto; margin-right: auto;">${escapeHtml(data.note)}</p>
       <div class="catering-pizza-grid">
     `;
 
@@ -178,17 +198,15 @@
     if (!container || !data) return;
 
     let html = `
-      <article class="catering-package" style="max-width: 500px; margin: 0 auto;">
-        <header class="catering-package-header" style="justify-content: center; text-align: center;">
+      <article class="catering-package caesar-card">
+        <header class="catering-package-header">
+          <h3 id="${headingId}" class="catering-package-title">${escapeHtml(data.title)}</h3>
           <div>
-            <h3 id="${headingId}" class="catering-package-title">${escapeHtml(data.title)}</h3>
+            <span class="catering-package-price">$${formatPrice(data.price)}</span>
             <span class="catering-package-tax">${escapeHtml(data.taxNote)}</span>
           </div>
-          <div style="text-align: right;">
-            <span class="catering-package-price">$${formatPrice(data.price)}</span>
-          </div>
         </header>
-        <p style="color: var(--color-cream); text-align: center;">${escapeHtml(data.description)}</p>
+        <p>${escapeHtml(data.description)}</p>
       </article>
     `;
     container.innerHTML = html;
