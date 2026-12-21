@@ -119,7 +119,6 @@ const MENU_DATA = {
   sides: {
     title: "Sides & Specials",
     taxNote: "Prices plus tax",
-    note: "Ask us about our rotating sides and daily specials. Availability may vary.",
     items: [
       { name: "Chicken Tenders and Fries", image: "images/menu/chicken-tenders-fries.webp", price: 12.99 },
       { name: "Fries", image: "images/menu/fries.webp", price: 7 },
