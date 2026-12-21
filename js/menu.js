@@ -119,7 +119,7 @@ const MENU_DATA = {
       { name: "Chicken Tenders and Fries", image: "images/menu/chicken-tenders-fries.webp", price: 12.99 },
       { name: "Fries", image: "images/menu/fries.webp", price: 7 },
       { name: "Mozzarella Sticks", image: "images/menu/mozzarella-sticks.webp", price: 10.99 },
-      { name: "Fried Pickles", price: 11.99 },
+      { name: "Fried Pickles", image: "images/menu/fried-pickles.webp", price: 11.99 },
       { name: "Rice Balls", image: "images/menu/rice-balls.webp", price: 10.50 },
       { name: "Chicken Caesar Salad", image: "images/menu/chicken-caesar-salad.webp", price: 13 }
     ]
