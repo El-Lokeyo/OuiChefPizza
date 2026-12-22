@@ -34,7 +34,7 @@ const CATERING_DATA = {
     taxNote: "Price plus tax",
     details: [
       "6 pizzas of your choice",
-      "Optional dessert: a Nutella pizza as your 7th pie, or a fruit platter",
+      "Optional dessert: a Nutella pizza as your 7th pie, cannolis, or a fruit platter",
       "2 hours of service",
       "Serves up to 60 people",
       "1 hour and 30 minutes for pizzas and the main meal",
