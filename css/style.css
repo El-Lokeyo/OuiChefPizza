@@ -1399,14 +1399,15 @@ a:active { color: var(--color-red-light); }
   margin-bottom: var(--space-sm);
 }
 
-/* Row 1 holds the long reviews: wider cards, each as tall as its text */
-.review-row:first-child .review-group {
-  align-items: flex-start;
+/* Long reviews get wider cards so the first row stays even */
+.review-row .review-card.is-long {
+  flex-basis: min(400px, 85vw);
+  width: min(400px, 85vw);
 }
 
-.review-row:first-child .review-card {
-  flex-basis: min(420px, 85vw);
-  width: min(420px, 85vw);
+.review-row .review-card.is-very-long {
+  flex-basis: min(640px, 85vw);
+  width: min(640px, 85vw);
 }
 
 .review-translated {

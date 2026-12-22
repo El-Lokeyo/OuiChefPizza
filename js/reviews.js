@@ -123,10 +123,11 @@
   // ============================================
   function buildReviewCard(review) {
     const initials = getInitials(review.name);
+    const sizeClass = review.text.length > 500 ? ' is-very-long' : review.text.length > 150 ? ' is-long' : '';
     const platformClass = review.platform.toLowerCase().replace(' ', '-');
 
     return `
-      <article class="review-card" role="listitem">
+      <article class="review-card${sizeClass}" role="listitem">
         <div class="review-card-header">
           <div class="review-meta">
             <span class="review-platform ${platformClass}">${escapeHtml(review.platform)}</span>
