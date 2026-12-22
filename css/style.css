@@ -1399,6 +1399,38 @@ a:active { color: var(--color-red-light); }
   margin-bottom: var(--space-sm);
 }
 
+.review-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-stack .review-card {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
+.review-stack .review-card-header {
+  margin-bottom: 0;
+}
+
+/* Long reviews get wider cards so the rows stay even */
+.review-row .review-card.is-long {
+  flex-basis: min(400px, 85vw);
+  width: min(400px, 85vw);
+}
+
+.review-row .review-card.is-very-long {
+  flex-basis: min(640px, 85vw);
+  width: min(640px, 85vw);
+}
+
+.review-translated {
+  font-size: 0.75rem;
+  color: var(--color-cream-muted);
+  margin-bottom: var(--space-sm);
+}
+
 .review-author {
   display: flex;
   align-items: center;
@@ -1426,19 +1458,6 @@ a:active { color: var(--color-red-light); }
   font-weight: 600;
   color: var(--color-white);
   font-size: 0.9375rem;
-}
-
-.review-summary-label {
-  display: inline-block;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-cream-muted);
-  background: var(--color-chalkboard);
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
-  margin-left: var(--space-sm);
 }
 
 .reviews-controls {
