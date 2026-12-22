@@ -7,117 +7,44 @@
   // ============================================
   // Review Data (15 reviews, 5 per row)
   // ============================================
+  // Real reviews only: verbatim excerpts ("…" marks a cut), names as publicly shown.
+  // Uber Eats doesn't show each reviewer's stars, so those have rating: null.
   const REVIEWS = [
     // Row 1
-    {
-      name: "Houston Ward",
-      platform: "Google",
-      isSummary: false,
-      text: "Absolutely incredible pizza. The crust is perfect — crispy on the outside, chewy on the inside. We got the Margherita and the La Mexicana, both were outstanding. Fresh ingredients, bold flavors. This is the best pizza in the area hands down.",
-      rating: 5
-    },
-    {
-      name: "Jeffrey Velazquez",
-      platform: "Google",
-      isSummary: false,
-      text: "Stopped by on a Saturday afternoon and was not disappointed. The Chicken Vodka pizza is a game changer — creamy vodka sauce with grilled chicken and fresh basil. Service was friendly and fast. Will definitely be back for the Pesto Mortadella next time.",
-      rating: 5
-    },
-    {
-      name: "Anila Kumar",
-      platform: "Google",
-      isSummary: true,
-      text: "Great food truck experience at Bolero's Brewery. The Al Pastor pizza had amazing flavor with the marinated pork and pineapple. The Mexican street churros were the perfect ending — warm, cinnamon-sugar coated, with whipped cream. Highly recommend for a casual dinner.",
-      rating: 5
-    },
-    {
-      name: "TJ Arriaza",
-      platform: "Uber Eats",
-      isSummary: false,
-      text: "Ordered delivery through Uber Eats — arrived hot and on time. The Pepperoni pizza had perfect crispy pepperoni cups, and the Pizza Bianca with prosciutto and arugula was fresh and delicious. Packaging kept everything intact. Will order again.",
-      rating: 5
-    },
-    {
-      name: "Rebecca H",
-      platform: "Google",
-      isSummary: false,
-      text: "Catered our company holiday party with the Dining Package. 4 pizzas, pasta, salad, garlic bread, and dessert for 45 people. Everything was served hot, the staff was professional, and the pizza variety pleased everyone. Best catering experience we've had in years.",
-      rating: 5
-    },
+    { name: "Houston Ward", platform: "Google", date: "2025-10-21", rating: 5,
+      text: "They were so helpful, polite, organized, and made the whole experience so easy." },
+    { name: "jeffrey velazquez", platform: "Google", date: "2024-10-29", rating: 5,
+      text: "Somehow, they tasted even better than they looked!" },
+    { name: "Anila Kumar", platform: "Google", date: "2026-05-17", rating: 5,
+      text: "The set up was beautiful. Most importantly, the food was great…" },
+    { name: "Claudine L.", platform: "Uber Eats", date: "2025-03-15", rating: null,
+      text: "Delicious! will definitely order again!" },
+    { name: "Rebecca H", platform: "Google", date: "2025-11-23", rating: 5,
+      text: "Unusually delicious pizza, beautiful and thoughtful setup, incredibly sweet and attentive team…" },
 
     // Row 2
-    {
-      name: "Atakan Yetiskin",
-      platform: "Google",
-      isSummary: false,
-      text: "The Funghi pizza is incredible — ricotta, mozzarella, sautéed mushrooms, caramelized onions, and truffle oil. You can taste the quality in every ingredient. The crust has that perfect Neapolitan char. Bolero's Brewery is the ideal spot to enjoy it with a cold beer.",
-      rating: 5
-    },
-    {
-      name: "zotm31",
-      platform: "Google",
-      isSummary: true,
-      text: "Amazing catering for our wedding rehearsal dinner. The team handled 60 guests flawlessly. Pizza baked fresh on-site, pasta bar was a hit, and the Nutella pizza dessert disappeared in minutes. Worth every penny for the Pizza Package with 7 pizzas.",
-      rating: 5
-    },
-    {
-      name: "Eric Williams",
-      platform: "Google",
-      isSummary: false,
-      text: "Best Mexican-inspired pizza I've ever had. La Mexicana with chorizo, refried beans, fresh jalapeños, and white onion — the flavors are bold and authentic. Also tried the Chorizo Sandwich: creamy beans, crispy cheese, avocado, pickled onions. Everything pops.",
-      rating: 5
-    },
-    {
-      name: "Katie Belthoff McCarten",
-      platform: "Uber Eats",
-      isSummary: false,
-      text: "Ordered the Build Your Own Pasta with vodka sauce, rigatoni, and fresh meatballs. Portion was generous, sauce was rich and creamy, meatballs were homemade quality. Came with garlic bread. Perfect comfort food delivery for a rainy night.",
-      rating: 5
-    },
-    {
-      name: "Jenny",
-      platform: "Google",
-      isSummary: false,
-      text: "We come here every Friday after work. The Bianca pizza with ricotta, prosciutto, arugula, and balsamic glaze is our favorite. Consistently excellent. The staff remembers our usual order. It's become our neighborhood spot — great beer at Bolero's, amazing pizza.",
-      rating: 5
-    },
+    { name: "Atakan Yetiskin", platform: "Google", date: "2025-05-04", rating: 5,
+      text: "I ordered through UberEats Delivery and it was still so fresh." },
+    { name: "zotm31", platform: "Google", date: "2026-05-03", rating: 5,
+      text: "It was the perfect decision to have at our party. 10/10 would recommend." },
+    { name: "Eric Williams", platform: "Google", date: "2025-10-25", rating: 5,
+      text: "Easily one of the best food truck experiences we've ever had!" },
+    { name: "Katie Belthoff McCarten", platform: "Google", date: "2025-10-06", rating: 5,
+      text: "…they were also the nicest crew of people ever!" },
+    { name: "Jenny", platform: "Google", date: "2025-03-17", rating: 5,
+      text: "…there sandwiches and burgers are one of the best ones I had!" },
 
     // Row 3
-    {
-      name: "Enrique Rivera",
-      platform: "Google",
-      isSummary: false,
-      text: "The Diavola pizza brings the heat perfectly — spicy San Marzano sauce, mozzarella, red onions, basil. Not overwhelming, just the right kick. Paired with Bolero's IPA it's unbeatable. Also the wings are crispy and the mango habanero sauce is addictive.",
-      rating: 5
-    },
-    {
-      name: "Lissette Mitzi",
-      platform: "Google",
-      isSummary: true,
-      text: "Catered my daughter's sweet 16 with the Dining Package. The team was so accommodating with the timeline. 4 pizzas, penne vodka, Caesar salad, garlic bread, and cannolis for dessert. Every teen and adult loved it. Zero stress for me as a parent.",
-      rating: 5
-    },
-    {
-      name: "Hugo Maldonado",
-      platform: "Uber Eats",
-      isSummary: false,
-      text: "Ordered the Bacon Ranch pizza — fire-roasted tomatoes, smoky mozzarella, bacon, pickled onions, ranch. Unique combination that works perfectly. Delivery was 20 minutes early. The crust held up beautifully in transit. Impressive for delivery pizza.",
-      rating: 5
-    },
-    {
-      name: "Claudine L.",
-      platform: "Google",
-      isSummary: false,
-      text: "Vegetarian pizza is a standout — roasted zucchini, sun-dried tomatoes, spinach, cherry tomatoes on San Marzano sauce. Finally a veggie pizza that's not an afterthought. Fresh, flavorful, satisfying. Even my meat-eater husband stole a slice.",
-      rating: 5
-    },
-    {
-      name: "Carlos I.",
-      platform: "Google",
-      isSummary: false,
-      text: "The Pulled Pork pizza is a masterpiece — BBQ sauce base, mozzarella, pulled pork, red onions, pickles. Sweet, smoky, tangy, all balanced. We also got the Rice Balls as a side — crispy outside, creamy inside. This truck never misses.",
-      rating: 5
-    }
+    { name: "Enrique Rivera", platform: "Google", date: "2025-01-30", rating: 5,
+      text: "First time trying Oui Chef Pizza and I was not disappointed!" },
+    { name: "Lissette Mitzi", platform: "Google", date: "2024-12-30", rating: 5,
+      text: "This is a must-visit spot for pizza lovers!" },
+    { name: "Hugo Maldonado", platform: "Google", date: "2026-06-04", rating: 5,
+      text: "…I always came back for my favorite Nutella pizza. 1000% recommend." },
+    { name: "TJ Arriaza", platform: "Google", date: "2025-04-30", rating: 5,
+      text: "Honestly I was really impressed with the taste of the pizza." },
+    { name: "Carlos I.", platform: "Uber Eats", date: "2025-08-31", rating: null,
+      text: "So yummy and good i recommend" }
   ];
 
   // ============================================
@@ -173,22 +100,19 @@
   function buildReviewCard(review) {
     const initials = getInitials(review.name);
     const platformClass = review.platform.toLowerCase().replace(' ', '-');
-    const isSummary = review.isSummary;
-    const rating = review.rating || 5;
 
     return `
       <article class="review-card" role="listitem">
         <div class="review-card-header">
           <div class="review-meta">
-            <span class="review-platform ${platformClass}">${escapeHtml(review.platform)}${isSummary ? ' (review summary)' : ''}</span>
-            ${review.rating ? createRatingStars(rating) : ''}
+            <span class="review-platform ${platformClass}">${escapeHtml(review.platform)}</span>
+            ${review.rating ? createRatingStars(review.rating) : ''}
           </div>
         </div>
         <p class="review-text">${escapeHtml(review.text)}</p>
         <div class="review-author">
           <div class="review-author-avatar" aria-hidden="true">${escapeHtml(initials)}</div>
           <span class="review-author-name">${escapeHtml(review.name)}</span>
-          ${review.isSummary ? '<span class="review-summary-label">Review summary</span>' : ''}
         </div>
       </article>
     `;

@@ -1428,19 +1428,6 @@ a:active { color: var(--color-red-light); }
   font-size: 0.9375rem;
 }
 
-.review-summary-label {
-  display: inline-block;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-cream-muted);
-  background: var(--color-chalkboard);
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
-  margin-left: var(--space-sm);
-}
-
 .reviews-controls {
   display: flex;
   justify-content: center;
