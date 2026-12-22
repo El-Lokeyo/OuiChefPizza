@@ -1399,6 +1399,12 @@ a:active { color: var(--color-red-light); }
   margin-bottom: var(--space-sm);
 }
 
+/* Row 1 holds the long reviews, so its cards are wider */
+.review-row:first-child .review-card {
+  flex-basis: min(420px, 85vw);
+  width: min(420px, 85vw);
+}
+
 .review-translated {
   font-size: 0.75rem;
   color: var(--color-cream-muted);

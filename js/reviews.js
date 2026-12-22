@@ -7,10 +7,30 @@
   // ============================================
   // Review Data
   // ============================================
-  // Complete Google reviews in "Most relevant" order, exactly as posted (spelling, emojis, stars).
+  // Complete Google reviews (row 1 picked by Alex, then "Most relevant" order), exactly as posted (spelling, emojis, stars).
   // Don't shorten or correct them. Spanish ones are translated and marked translated: true.
   const REVIEWS = [
     // Row 1
+    { name: "Brittany Lissemore", platform: "Google", date: "2026-05-30", rating: 5,
+      text: "Outstanding pizza and such friendly owners!!! The Margherita is 10/10. Crispy bottom and the perfect sauce and cheese ratio. Absolutely recommend for a private event or going to whatever event they are at!" },
+    { name: "Jessica Lamboy", platform: "Google", date: "2026-08-31", rating: 5,
+      text: "⭐⭐⭐⭐⭐\nOui Chef Pizza was fantastic to work with for our event! The pizza was a crowd favorite, and we received so many compliments throughout the day. Everything was fresh, delicious, and there was plenty for everyone to enjoy.\nWhat really stood out was how easy and enjoyable their team was to work with. They were responsive, accommodating, and took care of all the details, which allowed us to simply enjoy the event. Great food, great people, and an overall wonderful experience. We would happily recommend Oui Chef Pizza and look forward to working with them again!" },
+    { name: "jeffrey velazquez", platform: "Google", date: "2024-10-29", rating: 5,
+      text: "At first, what grabbed my attention from here was just how good the pizzas looked. Somehow, they tasted even better than they looked! Not only are these pizzas IG worthy, but they are some of the best pizzas around. Everything seems to be freshly made and service is super quick. I’d highly recommend this place, in specific the Mexican pizza." },
+    { name: "TJ Arriaza", platform: "Google", date: "2025-04-30", rating: 5,
+      text: "Honestly I was really impressed with the taste of the pizza. They also gave a sample of the tiramisu. Legit taste. You in the mood for some oven style personal pizza? Check em out. I tried the Margherita pizza and the Hawaiian style pizza. Honey isn't spicy at all (a topping of the Hawaiian pizza). Very tasty. Clean. Crust was delicious. It's a food truck location. People are super friendly. And there's a chill environment. They had outdoor seating. I came around 9pm.\n\nPro-tip: you can call and place the order for pick up if you're short on time or can't wait." },
+    { name: "Maggie Johnson", platform: "Google", date: "2026-07-22", rating: 5,
+      text: "We've had the pleasure of using Oui Chef Pizza Truck for our summer event for the past four years, and they continue to exceed our expectations every single time. Not only is the pizza absolutely incredible, but the experience gets better each year. Our guests rave about the pizza for weeks afterward and always ask when they'll be back!\n\nAlex and his family are an absolute pleasure to work with—professional, friendly, accommodating, and genuinely wonderful people. They make the entire process seamless from start to finish. I truly can't recommend Oui Chef Pizza Truck highly enough. If you're looking for amazing food and exceptional service, look no further!" },
+    { name: "Jenny", platform: "Google", date: "2025-03-17", rating: 5,
+      text: "I decided to try out there Cheeseburgers and sandwiches instead of their pizza’s and it was 100% worth it! 😋Not only do they make cheesy and flavorful pizza’s, there sandwiches and burgers are one of the best ones I had! They were juicy and wonderful. Totally recommend!" },
+    { name: "Johanna M", platform: "Google", date: "2026-08-23", rating: 5,
+      text: "The best pizza I ever had!! We used them for my husbands birthday party and it was a huge hit! The owner and staff were all very friendly and went above and beyond. We will be using them for future events! I highly recommend them!!" },
+    { name: "jonas inacay", platform: "Google", date: "2026-08-20", rating: 5,
+      text: "Alex and the rest of the family from oui chef pizza truck are amazing! Everything I order from them is fresh and delicious. Amazing pizzas but I personally enjoy the pastas and the wings! Come by sometime to Bolero Snort Brewing and oui chef pizza truck for a solid experience!" },
+    { name: "Lissette Mitzi", platform: "Google", date: "2024-12-30", rating: 5,
+      text: "I had the Street Corn pizza that blends Mexican and Italian flavors perfectly! The other pizzas I have had from Oui Chef Pizza are just as amazing, with creative toppings and great quality. This is a must-visit spot for pizza lovers!" },
+
+    // Row 2
     { name: "Gerry Pion", platform: "Google", date: "2025-05-08", rating: 5,
       text: "Phenomenal tasting pizza. Chewy dough, truly Neapolitan, and the EVOO is flavorful." },
     { name: "Bob Olson", platform: "Google", date: "2026-07-09", rating: 5,
@@ -29,10 +49,10 @@
       text: "Amazing pizza with high quality ingredients. Highly recommend." },
     { name: "Adriel Cotzomi", platform: "Google", date: "2024-06-14", rating: 5,
       text: "The pizza was really good . You need to come and taste the pizza" },
+
+    // Row 3
     { name: "Azizi Curtis", platform: "Google", date: "2024-07-21", rating: 5,
       text: "Food is fresh and tasty! Owner is friendly and hard worker!" },
-
-    // Row 2
     { name: "2 C", platform: "Google", date: "2024-06-16", rating: 5,
       text: "Meat lover Pizza is OD🔥🔥" },
     { name: "Araceli Cuellar", platform: "Google", date: "2025-02-16", rating: 5,
@@ -48,29 +68,7 @@
     { name: "armando Flores", platform: "Google", date: "2025-08-09", rating: 5, translated: true,
       text: "Super\nExcellent\nFriendly\nI recommend the pizza it is fresh and excellent flavor" },
     { name: "D Juliana Morales", platform: "Google", date: "2024-06-22", rating: 5, translated: true,
-      text: "Excellent service and the Nutella pizza is exquisite 😍 highly recommendeddd💕💕💕" },
-    { name: "Breidys Miranda", platform: "Google", date: "2024-10-18", rating: 5, translated: true,
-      text: "Delicious pizzas, and very friendly, I'll be back!!!❤️❤️❤️" },
-    { name: "pako lopez", platform: "Google", date: "2024-08-04", rating: 5, translated: true,
-      text: "They are delicious pizzas!! I recommend them 🤤" },
-
-    // Row 3
-    { name: "Aliesha Torres", platform: "Google", date: "2024-10-03", rating: 4, translated: true,
-      text: "I loved the pizza and the service was very good" },
-    { name: "Josue Garcia", platform: "Google", date: "2025-03-06", rating: 5, translated: true,
-      text: "One of the best pizzas 100% recommended" },
-    { name: "Diana Morales", platform: "Google", date: "2024-06-17", rating: 5, translated: true,
-      text: "The Mexican pizza is delicious highly recommended 😋😋" },
-    { name: "eduardo", platform: "Google", date: "2025-01-01", rating: 5, translated: true,
-      text: "They sell really tasty pizzas🔥" },
-    { name: "Karla Andrea Sánchez", platform: "Google", date: "2024-11-15", rating: 5, translated: true,
-      text: "Excellent service and the pizza is the best!!" },
-    { name: "Jaime Andrés Mesa Castrillon", platform: "Google", date: "2024-06-15", rating: 5, translated: true,
-      text: "I recommend them, very good pizza" },
-    { name: "Eliot Jimenez", platform: "Google", date: "2024-06-23", rating: 5, translated: true,
-      text: "Very good flavor!" },
-    { name: "Ermis Jaquez", platform: "Google", date: "2024-08-04", rating: 5, translated: true,
-      text: "Very good service" }
+      text: "Excellent service and the Nutella pizza is exquisite 😍 highly recommendeddd💕💕💕" }
   ];
 
   // ============================================
