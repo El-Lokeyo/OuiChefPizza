@@ -41,7 +41,7 @@
 
     container.innerHTML = `
       <p class="catering-intro-text">${escapeHtml(introText)}</p>
-      <p class="tax-note">Prices plus tax</p>
+      <p class="tax-note">Prices plus tax. A transportation fee applies to all events.</p>
     `;
   }
 
