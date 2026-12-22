@@ -21,7 +21,7 @@ const CATERING_DATA = {
       "Sauce choices: vodka, Alfredo, marinara, pesto, or garlic oil",
       "1 salad: mixed greens or Caesar",
       "Freshly baked garlic bread",
-      "Dessert: Nutella pizza or cannolis",
+      "Dessert: Nutella pizza, cannolis, or a fruit platter",
       "1 hour and 30 minutes for pizzas and the main meal",
       "30 minutes for dessert"
     ]
@@ -33,14 +33,17 @@ const CATERING_DATA = {
     imageAlt: "Eight Oui Chef pizzas lined up on a serving counter under a lit-up PIZZA sign",
     taxNote: "Price plus tax",
     details: [
-      "7 pizzas of your choice",
+      "6 pizzas of your choice",
+      "Optional dessert: a Nutella pizza as your 7th pie, or a fruit platter",
       "2 hours of service",
-      "Serves up to 60 people"
+      "Serves up to 60 people",
+      "1 hour and 30 minutes for pizzas and the main meal",
+      "30 minutes for dessert"
     ]
   },
   pizzaOptions: {
     title: "Catering Pizza Options",
-    note: "Select from these pizzas for the Dining Package (4 pizzas) or Pizza Package (7 pizzas).",
+    note: "Select from these pizzas for the Dining Package (4 pizzas) or Pizza Package (6 pizzas).",
     items: [
       { name: "Pepperoni", description: "San Marzano tomato sauce, fresh mozzarella, pepperoni, spicy honey drizzle" },
       { name: "Funghi", description: "Ricotta, mozzarella, sautéed mushrooms, caramelized onions, spinach, truffle oil" },
@@ -67,7 +70,8 @@ const CATERING_DATA = {
     title: "Catering Desserts",
     items: [
       { name: "Nutella Pizza", description: "Nutella, strawberries, bananas, powdered sugar" },
-      { name: "Mini Italian Cannolis", description: "Crispy cannoli shells filled with creamy ricotta, drizzled with Nutella" }
+      { name: "Mini Italian Cannolis", description: "Crispy cannoli shells filled with creamy ricotta, drizzled with Nutella" },
+      { name: "Fruit Platter", description: "A colorful platter of fresh seasonal fruit" }
     ]
   },
   pastaTrays: {
