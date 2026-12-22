@@ -5,7 +5,7 @@
   'use strict';
 
   // ============================================
-  // Review Data (15 reviews, 5 per row)
+  // Review Data
   // ============================================
   // Complete Google reviews in "Most relevant" order, exactly as posted (spelling, emojis, stars).
   // Don't shorten or correct them. Spanish ones are translated and marked translated: true.
@@ -21,8 +21,6 @@
       text: "Pizza was delicious\nVery good pulled pork pie\nGreat service 🔥" },
     { name: "Soloman Massry", platform: "Google", date: "2026-04-18", rating: 5,
       text: "Best pizza I ever had!!" },
-
-    // Row 2
     { name: "Alexander Alejo", platform: "Google", date: "2025-11-07", rating: 5,
       text: "Amazing service, delicious food. The owner is always kind." },
     { name: "Daniel Perez", platform: "Google", date: "2024-10-20", rating: 5,
@@ -34,7 +32,7 @@
     { name: "Azizi Curtis", platform: "Google", date: "2024-07-21", rating: 5,
       text: "Food is fresh and tasty! Owner is friendly and hard worker!" },
 
-    // Row 3
+    // Row 2
     { name: "2 C", platform: "Google", date: "2024-06-16", rating: 5,
       text: "Meat lover Pizza is OD🔥🔥" },
     { name: "Araceli Cuellar", platform: "Google", date: "2025-02-16", rating: 5,
@@ -44,7 +42,35 @@
     { name: "Aliz", platform: "Google", date: "2025-07-14", rating: 5, translated: true,
       text: "Super fast delivery, my boyfriend and I loved it, I recommend it 10/10" },
     { name: "Adriana Segura", platform: "Google", date: "2024-06-15", rating: 5, translated: true,
-      text: "Variety of options, all delicious and very good service. 100% recommended." }
+      text: "Variety of options, all delicious and very good service. 100% recommended." },
+    { name: "Monica Jeanette Lima justo", platform: "Google", date: "2025-02-09", rating: 5, translated: true,
+      text: "Definitely the best pastas around, Italian style." },
+    { name: "armando Flores", platform: "Google", date: "2025-08-09", rating: 5, translated: true,
+      text: "Super\nExcellent\nFriendly\nI recommend the pizza it is fresh and excellent flavor" },
+    { name: "D Juliana Morales", platform: "Google", date: "2024-06-22", rating: 5, translated: true,
+      text: "Excellent service and the Nutella pizza is exquisite 😍 highly recommendeddd💕💕💕" },
+    { name: "Breidys Miranda", platform: "Google", date: "2024-10-18", rating: 5, translated: true,
+      text: "Delicious pizzas, and very friendly, I'll be back!!!❤️❤️❤️" },
+    { name: "pako lopez", platform: "Google", date: "2024-08-04", rating: 5, translated: true,
+      text: "They are delicious pizzas!! I recommend them 🤤" },
+
+    // Row 3
+    { name: "Aliesha Torres", platform: "Google", date: "2024-10-03", rating: 4, translated: true,
+      text: "I loved the pizza and the service was very good" },
+    { name: "Josue Garcia", platform: "Google", date: "2025-03-06", rating: 5, translated: true,
+      text: "One of the best pizzas 100% recommended" },
+    { name: "Diana Morales", platform: "Google", date: "2024-06-17", rating: 5, translated: true,
+      text: "The Mexican pizza is delicious highly recommended 😋😋" },
+    { name: "eduardo", platform: "Google", date: "2025-01-01", rating: 5, translated: true,
+      text: "They sell really tasty pizzas🔥" },
+    { name: "Karla Andrea Sánchez", platform: "Google", date: "2024-11-15", rating: 5, translated: true,
+      text: "Excellent service and the pizza is the best!!" },
+    { name: "Jaime Andrés Mesa Castrillon", platform: "Google", date: "2024-06-15", rating: 5, translated: true,
+      text: "I recommend them, very good pizza" },
+    { name: "Eliot Jimenez", platform: "Google", date: "2024-06-23", rating: 5, translated: true,
+      text: "Very good flavor!" },
+    { name: "Ermis Jaquez", platform: "Google", date: "2024-08-04", rating: 5, translated: true,
+      text: "Very good service" }
   ];
 
   // ============================================
@@ -131,8 +157,8 @@
       return;
     }
 
-    // Distribute 15 reviews across 3 rows (5 each)
-    const reviewsPerRow = 5;
+    // Split the reviews evenly across the 3 rows
+    const reviewsPerRow = Math.ceil(REVIEWS.length / reviewGroups.length);
     reviewGroups.forEach((group, rowIndex) => {
       const start = rowIndex * reviewsPerRow;
       const end = start + reviewsPerRow;
