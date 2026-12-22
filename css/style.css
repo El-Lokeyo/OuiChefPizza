@@ -1399,7 +1399,22 @@ a:active { color: var(--color-red-light); }
   margin-bottom: var(--space-sm);
 }
 
-/* Long reviews get wider cards so the first row stays even */
+.review-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-stack .review-card {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
+.review-stack .review-card-header {
+  margin-bottom: 0;
+}
+
+/* Long reviews get wider cards so the rows stay even */
 .review-row .review-card.is-long {
   flex-basis: min(400px, 85vw);
   width: min(400px, 85vw);
