@@ -1399,6 +1399,12 @@ a:active { color: var(--color-red-light); }
   margin-bottom: var(--space-sm);
 }
 
+.review-translated {
+  font-size: 0.75rem;
+  color: var(--color-cream-muted);
+  margin-bottom: var(--space-sm);
+}
+
 .review-author {
   display: flex;
   align-items: center;

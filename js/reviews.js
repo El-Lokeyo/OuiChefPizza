@@ -7,44 +7,44 @@
   // ============================================
   // Review Data (15 reviews, 5 per row)
   // ============================================
-  // Complete Google reviews exactly as posted (spelling, emojis, language, stars).
-  // Don't shorten, correct or translate them.
+  // Complete Google reviews in "Most relevant" order, exactly as posted (spelling, emojis, stars).
+  // Don't shorten or correct them. Spanish ones are translated and marked translated: true.
   const REVIEWS = [
     // Row 1
-    { name: "Bob Olson", platform: "Google", date: "2026-07-09", rating: 5,
-      text: "Alex and the team are top notch! Great people and even better pies!" },
-    { name: "Araceli Cuellar", platform: "Google", date: "2025-02-16", rating: 5,
-      text: "Amazing service and food" },
-    { name: "Aliesha Torres", platform: "Google", date: "2024-10-03", rating: 4,
-      text: "Me encanto la pizza y el servicio fue muy bueno" },
-    { name: "Edwin Cazares", platform: "Google", date: "2024-12-06", rating: 5,
-      text: "Quick and Delicious! The Al pastor pizza was Phenomenal!!! Definitely coming back!" },
     { name: "Gerry Pion", platform: "Google", date: "2025-05-08", rating: 5,
       text: "Phenomenal tasting pizza. Chewy dough, truly Neapolitan, and the EVOO is flavorful." },
-
-    // Row 2
-    { name: "Soloman Massry", platform: "Google", date: "2026-04-18", rating: 5,
-      text: "Best pizza I ever had!!" },
+    { name: "Bob Olson", platform: "Google", date: "2026-07-09", rating: 5,
+      text: "Alex and the team are top notch! Great people and even better pies!" },
+    { name: "Edwin Cazares", platform: "Google", date: "2024-12-06", rating: 5,
+      text: "Quick and Delicious! The Al pastor pizza was Phenomenal!!! Definitely coming back!" },
     { name: "R V", platform: "Google", date: "2024-11-07", rating: 5,
       text: "Pizza was delicious\nVery good pulled pork pie\nGreat service 🔥" },
-    { name: "Breidys Miranda", platform: "Google", date: "2024-10-18", rating: 5,
-      text: "Deliciosas pizzas, y muy amables, volvereeee!!!❤️❤️❤️" },
-    { name: "Azizi Curtis", platform: "Google", date: "2024-07-21", rating: 5,
-      text: "Food is fresh and tasty! Owner is friendly and hard worker!" },
+    { name: "Soloman Massry", platform: "Google", date: "2026-04-18", rating: 5,
+      text: "Best pizza I ever had!!" },
+
+    // Row 2
     { name: "Alexander Alejo", platform: "Google", date: "2025-11-07", rating: 5,
       text: "Amazing service, delicious food. The owner is always kind." },
-
-    // Row 3
-    { name: "Joe Owens", platform: "Google", date: "2024-06-15", rating: 5,
-      text: "Amazing pizza with high quality ingredients. Highly recommend." },
-    { name: "Karla Andrea Sánchez", platform: "Google", date: "2024-11-15", rating: 5,
-      text: "Excelente servicio y la pizza es la mejor!!" },
     { name: "Daniel Perez", platform: "Google", date: "2024-10-20", rating: 5,
       text: "Great atmosphere and the pepperoni pizza was delicious. Great presentation" },
-    { name: "pako lopez", platform: "Google", date: "2024-08-04", rating: 5,
-      text: "Son unas pizzas deliciosas!! Las recomiendo 🤤" },
-    { name: "Adriana Segura", platform: "Google", date: "2024-06-15", rating: 5,
-      text: "Variedad de opciones, todas deliciosas y muy buena atención. 100% recomendado." }
+    { name: "Joe Owens", platform: "Google", date: "2024-06-15", rating: 5,
+      text: "Amazing pizza with high quality ingredients. Highly recommend." },
+    { name: "Adriel Cotzomi", platform: "Google", date: "2024-06-14", rating: 5,
+      text: "The pizza was really good . You need to come and taste the pizza" },
+    { name: "Azizi Curtis", platform: "Google", date: "2024-07-21", rating: 5,
+      text: "Food is fresh and tasty! Owner is friendly and hard worker!" },
+
+    // Row 3
+    { name: "2 C", platform: "Google", date: "2024-06-16", rating: 5,
+      text: "Meat lover Pizza is OD🔥🔥" },
+    { name: "Araceli Cuellar", platform: "Google", date: "2025-02-16", rating: 5,
+      text: "Amazing service and food" },
+    { name: "Margarita Cueto", platform: "Google", date: "2025-11-01", rating: 5, translated: true,
+      text: "You can find the best pizza here, both in terms of flavor and service." },
+    { name: "Aliz", platform: "Google", date: "2025-07-14", rating: 5, translated: true,
+      text: "Super fast delivery, my boyfriend and I loved it, I recommend it 10/10" },
+    { name: "Adriana Segura", platform: "Google", date: "2024-06-15", rating: 5, translated: true,
+      text: "Variety of options, all delicious and very good service. 100% recommended." }
   ];
 
   // ============================================
@@ -110,6 +110,7 @@
           </div>
         </div>
         <p class="review-text">${escapeHtml(review.text).replace(/\n/g, '<br>')}</p>
+        ${review.translated ? '<p class="review-translated">Translated from Spanish</p>' : ''}
         <div class="review-author">
           <div class="review-author-avatar" aria-hidden="true">${escapeHtml(initials)}</div>
           <span class="review-author-name">${escapeHtml(review.name)}</span>
