@@ -7,44 +7,44 @@
   // ============================================
   // Review Data (15 reviews, 5 per row)
   // ============================================
-  // Real reviews only: verbatim excerpts ("…" marks a cut), names as publicly shown.
-  // Uber Eats doesn't show each reviewer's stars, so those have rating: null.
+  // Complete Google reviews exactly as posted (spelling, emojis, language, stars).
+  // Don't shorten, correct or translate them.
   const REVIEWS = [
     // Row 1
-    { name: "Houston Ward", platform: "Google", date: "2025-10-21", rating: 5,
-      text: "They were so helpful, polite, organized, and made the whole experience so easy." },
-    { name: "jeffrey velazquez", platform: "Google", date: "2024-10-29", rating: 5,
-      text: "Somehow, they tasted even better than they looked!" },
-    { name: "Anila Kumar", platform: "Google", date: "2026-05-17", rating: 5,
-      text: "The set up was beautiful. Most importantly, the food was great…" },
-    { name: "Claudine L.", platform: "Uber Eats", date: "2025-03-15", rating: null,
-      text: "Delicious! will definitely order again!" },
-    { name: "Rebecca H", platform: "Google", date: "2025-11-23", rating: 5,
-      text: "Unusually delicious pizza, beautiful and thoughtful setup, incredibly sweet and attentive team…" },
+    { name: "Bob Olson", platform: "Google", date: "2026-07-09", rating: 5,
+      text: "Alex and the team are top notch! Great people and even better pies!" },
+    { name: "Araceli Cuellar", platform: "Google", date: "2025-02-16", rating: 5,
+      text: "Amazing service and food" },
+    { name: "Aliesha Torres", platform: "Google", date: "2024-10-03", rating: 4,
+      text: "Me encanto la pizza y el servicio fue muy bueno" },
+    { name: "Edwin Cazares", platform: "Google", date: "2024-12-06", rating: 5,
+      text: "Quick and Delicious! The Al pastor pizza was Phenomenal!!! Definitely coming back!" },
+    { name: "Gerry Pion", platform: "Google", date: "2025-05-08", rating: 5,
+      text: "Phenomenal tasting pizza. Chewy dough, truly Neapolitan, and the EVOO is flavorful." },
 
     // Row 2
-    { name: "Atakan Yetiskin", platform: "Google", date: "2025-05-04", rating: 5,
-      text: "I ordered through UberEats Delivery and it was still so fresh." },
-    { name: "zotm31", platform: "Google", date: "2026-05-03", rating: 5,
-      text: "It was the perfect decision to have at our party. 10/10 would recommend." },
-    { name: "Eric Williams", platform: "Google", date: "2025-10-25", rating: 5,
-      text: "Easily one of the best food truck experiences we've ever had!" },
-    { name: "Katie Belthoff McCarten", platform: "Google", date: "2025-10-06", rating: 5,
-      text: "…they were also the nicest crew of people ever!" },
-    { name: "Jenny", platform: "Google", date: "2025-03-17", rating: 5,
-      text: "…there sandwiches and burgers are one of the best ones I had!" },
+    { name: "Soloman Massry", platform: "Google", date: "2026-04-18", rating: 5,
+      text: "Best pizza I ever had!!" },
+    { name: "R V", platform: "Google", date: "2024-11-07", rating: 5,
+      text: "Pizza was delicious\nVery good pulled pork pie\nGreat service 🔥" },
+    { name: "Breidys Miranda", platform: "Google", date: "2024-10-18", rating: 5,
+      text: "Deliciosas pizzas, y muy amables, volvereeee!!!❤️❤️❤️" },
+    { name: "Azizi Curtis", platform: "Google", date: "2024-07-21", rating: 5,
+      text: "Food is fresh and tasty! Owner is friendly and hard worker!" },
+    { name: "Alexander Alejo", platform: "Google", date: "2025-11-07", rating: 5,
+      text: "Amazing service, delicious food. The owner is always kind." },
 
     // Row 3
-    { name: "Enrique Rivera", platform: "Google", date: "2025-01-30", rating: 5,
-      text: "First time trying Oui Chef Pizza and I was not disappointed!" },
-    { name: "Lissette Mitzi", platform: "Google", date: "2024-12-30", rating: 5,
-      text: "This is a must-visit spot for pizza lovers!" },
-    { name: "Hugo Maldonado", platform: "Google", date: "2026-06-04", rating: 5,
-      text: "…I always came back for my favorite Nutella pizza. 1000% recommend." },
-    { name: "TJ Arriaza", platform: "Google", date: "2025-04-30", rating: 5,
-      text: "Honestly I was really impressed with the taste of the pizza." },
-    { name: "Carlos I.", platform: "Uber Eats", date: "2025-08-31", rating: null,
-      text: "So yummy and good i recommend" }
+    { name: "Joe Owens", platform: "Google", date: "2024-06-15", rating: 5,
+      text: "Amazing pizza with high quality ingredients. Highly recommend." },
+    { name: "Karla Andrea Sánchez", platform: "Google", date: "2024-11-15", rating: 5,
+      text: "Excelente servicio y la pizza es la mejor!!" },
+    { name: "Daniel Perez", platform: "Google", date: "2024-10-20", rating: 5,
+      text: "Great atmosphere and the pepperoni pizza was delicious. Great presentation" },
+    { name: "pako lopez", platform: "Google", date: "2024-08-04", rating: 5,
+      text: "Son unas pizzas deliciosas!! Las recomiendo 🤤" },
+    { name: "Adriana Segura", platform: "Google", date: "2024-06-15", rating: 5,
+      text: "Variedad de opciones, todas deliciosas y muy buena atención. 100% recomendado." }
   ];
 
   // ============================================
@@ -109,7 +109,7 @@
             ${review.rating ? createRatingStars(review.rating) : ''}
           </div>
         </div>
-        <p class="review-text">${escapeHtml(review.text)}</p>
+        <p class="review-text">${escapeHtml(review.text).replace(/\n/g, '<br>')}</p>
         <div class="review-author">
           <div class="review-author-avatar" aria-hidden="true">${escapeHtml(initials)}</div>
           <span class="review-author-name">${escapeHtml(review.name)}</span>
