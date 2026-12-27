@@ -1919,33 +1919,49 @@ a:active { color: var(--color-red-light); }
   background: linear-gradient(90deg, var(--color-green) 75%, transparent);
 }
 
-/* Menu item photos (cropped from the printed menu, so kept small) */
+/* Menu item photos: beside the name on phones, beside the whole item on wider screens */
 .menu-item.has-image {
-  grid-template-columns: 1fr 80px;
+  grid-template-columns: minmax(0, 1fr) min(130px, 33vw);
+  column-gap: var(--space-md);
   align-items: center;
 }
 
 .menu-item.has-image .menu-item-image {
   grid-column: 2;
-  grid-row: 1 / span 2;
-  width: 80px;
-  height: 80px;
+  grid-row: 1;
+  width: 100%;
+  height: 110px;
   object-fit: contain;
 }
 
-.menu-item.has-image .menu-item-header,
-.menu-item.has-image .menu-item-description {
+.menu-item.has-image .menu-item-header {
   grid-column: 1;
+}
+
+/* Small phones: keep long names clear of the photo */
+@media (max-width: 379px) {
+  .menu-item.has-image {
+    grid-template-columns: minmax(0, 1fr) 29vw;
+  }
+
+  .menu-item.has-image .menu-item-name {
+    font-size: 0.95rem;
+  }
 }
 
 @media (min-width: 640px) {
   .menu-item.has-image {
-    grid-template-columns: 1fr 110px;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    column-gap: var(--space-lg);
   }
 
   .menu-item.has-image .menu-item-image {
-    width: 110px;
-    height: 110px;
+    grid-row: 1 / span 2;
+    height: 150px;
+  }
+
+  .menu-item.has-image .menu-item-description {
+    grid-column: 1;
   }
 }
 
@@ -2027,8 +2043,8 @@ a:active { color: var(--color-red-light); }
 
 .pasta-option-image {
   display: block;
-  width: 110px;
-  height: 90px;
+  width: 160px;
+  height: 130px;
   object-fit: contain;
   margin: var(--space-sm) 0;
 }
